@@ -76,7 +76,7 @@ textarea{min-height:65px;resize:vertical}
 }
 .paper-content{position:relative;z-index:1}
 
-/* SAMPLE STYLE HEADER */
+/* PAPER HEADER */
 .paper-header{
  text-align:center;
  padding:0 0 8px;
@@ -101,6 +101,7 @@ textarea{min-height:65px;resize:vertical}
  line-height:1.3;
 }
 
+/* DETAILS BOXES */
 .paper-meta-grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
@@ -116,31 +117,30 @@ textarea{min-height:65px;resize:vertical}
  line-height:1.3;
  overflow-wrap:anywhere;
 }
-
 .student-row{
  display:grid;
  grid-template-columns:2fr 1fr 1fr 1fr;
- margin:9px 0 13px;
+ margin:9px 0 10px;
  border:1px solid #444;
 }
 .student-box{
  border-right:1px solid #444;
- padding:9px 6px;
- min-height:35px;
+ padding:7px 6px;
+ min-height:32px;
  font-size:12px;
 }
 .student-box:last-child{border-right:0}
 
 /* PART HEADINGS */
-.paper-section{margin:13px 0 16px}
+.paper-section{margin:9px 0 12px}
 .section-heading{
  text-align:left;
  font-weight:bold;
  font-size:19px;
  padding:0 0 3px;
- margin:0 0 5px;
+ margin:0 0 3px;
  border-bottom:1px solid #555;
- line-height:1.35;
+ line-height:1.3;
  white-space:normal;
  overflow-wrap:anywhere;
 }
@@ -149,18 +149,19 @@ textarea{min-height:65px;resize:vertical}
  font-weight:normal;
 }
 
-/* QUESTIONS */
+/* QUESTION LAYOUT */
 .questions-list{display:block}
 .questions-list.short-grid{
  display:grid;
  grid-template-columns:1fr 1fr;
  column-gap:24px;
- row-gap:7px;
+ row-gap:3px;
+ align-items:start;
 }
 .question{
- margin:2px 0;
+ margin:0;
  padding:0;
- line-height:1.65;
+ line-height:1.4;
  font-size:14px;
  break-inside:avoid;
  min-width:0;
@@ -169,7 +170,7 @@ textarea{min-height:65px;resize:vertical}
  white-space:pre-wrap;
  margin:0;
  padding:0;
- line-height:1.65;
+ line-height:1.4;
  overflow-wrap:anywhere;
 }
 .question-number{
@@ -177,27 +178,28 @@ textarea{min-height:65px;resize:vertical}
  display:inline-block;
  min-width:34px;
 }
-.question-marks{font-weight:bold;white-space:nowrap;font-size:12px}
+.question-marks{
+ font-weight:bold;
+ white-space:nowrap;
+ font-size:12px;
+}
 
+/* MCQ OPTIONS - DIRECTLY BELOW QUESTION */
 .options{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:3px 12px;
- margin:3px 0 4px 30px;
+ gap:0 10px;
+ margin:0 0 2px 34px;
+ padding:0;
 }
-.option-line{padding:1px;line-height:1.5}
-
-.answer-space{
- border-bottom:1px dotted #888;
- height:22px;
- margin:4px 0;
-}
-.long-answer-space{
- height:75px;
- margin:5px 0;
+.option-line{
+ padding:0;
+ margin:0;
+ line-height:1.3;
+ font-size:13px;
 }
 
-/* TRUE FALSE BOXES BESIDE QUESTION */
+/* TRUE / FALSE */
 .tf-options{
  display:inline-flex;
  align-items:center;
@@ -223,7 +225,7 @@ textarea{min-height:65px;resize:vertical}
  flex-shrink:0;
 }
 
-/* FOOTER LIKE SAMPLE */
+/* FOOTER */
 .paper-footer{
  position:absolute;
  bottom:12px;
@@ -242,12 +244,14 @@ textarea{min-height:65px;resize:vertical}
  padding-top:4px;
  font-size:10px;
 }
+
+/* LANGUAGES */
 .urdu-text{
  font-family:Jameel,serif!important;
  direction:rtl!important;
  text-align:right!important;
  font-size:19px!important;
- line-height:1.8!important;
+ line-height:1.7!important;
 }
 .english-text{
  font-family:Arial,sans-serif!important;
@@ -273,19 +277,21 @@ textarea{min-height:65px;resize:vertical}
  .questions-list.short-grid{column-gap:14px}
  .question{font-size:13px}
  .question-number{min-width:26px}
+ .options{margin-left:26px}
 }
-
 @media(max-width:420px){
  .paper-meta-grid{gap:4px}
  .meta-box{font-size:11px;padding:5px 2px}
- .questions-list.short-grid{column-gap:10px}
- .question{font-size:12px;line-height:1.6}
+ .questions-list.short-grid{column-gap:10px;row-gap:3px}
+ .question{font-size:12px;line-height:1.4}
+ .question-text{line-height:1.4}
  .question-number{min-width:22px}
+ .options{margin-left:22px;gap:0 6px}
+ .option-line{font-size:11px;line-height:1.3}
  .tf-options{gap:5px;margin-inline-start:3px}
  .tf-option{font-size:11px}
  .tf-box{width:12px;height:12px}
 }
-
 @media print{
  @page{size:A4;margin:10mm}
  body{background:white}
@@ -411,9 +417,17 @@ textarea{min-height:65px;resize:vertical}
 <label>Upload Logo</label>
 <input type="file" id="logoInput" accept="image/*">
 <div class="row">
-<div><label>Transparency</label><input id="opacity" type="range" min=".02" max=".30" step=".01" value=".09"></div>
-<div><label>Watermark Size</label>
-<select id="wmSize"><option value="35">Small</option><option value="48" selected>Medium</option><option value="65">Large</option></select>
+<div>
+<label>Transparency</label>
+<input id="opacity" type="range" min=".02" max=".30" step=".01" value=".09">
+</div>
+<div>
+<label>Watermark Size</label>
+<select id="wmSize">
+<option value="35">Small</option>
+<option value="48" selected>Medium</option>
+<option value="65">Large</option>
+</select>
 </div>
 </div>
 <button class="gray" onclick="removeLogo()">Remove Logo</button>
@@ -436,8 +450,14 @@ textarea{min-height:65px;resize:vertical}
 <h3>Add Section</h3>
 <p class="small">Section Heading mein sirf heading likhein, misal: MCQs, Short Questions, Long Questions ya Fill in the Blanks. Paper par Part I, Part II, Part III khud lag jayega.</p>
 <div class="row">
-<div><label>Section Heading</label><input id="newSectionName" value="MCQs"></div>
-<div><label>Section Marks</label><input id="newSectionMarks" type="number" placeholder="Optional"></div>
+<div>
+<label>Section Heading</label>
+<input id="newSectionName" value="MCQs">
+</div>
+<div>
+<label>Section Marks</label>
+<input id="newSectionMarks" type="number" placeholder="Optional">
+</div>
 </div>
 <button onclick="addSection()">+ Create New Section</button>
 
@@ -773,22 +793,14 @@ function renderPaper(){
     </div>`:"";
 
    let blanks=q.type==="Fill in the Blanks"?`
-    <div class="${qClass}">____________________________</div>`:"";
+    <div class="${qClass}">${esc(q.text).includes("______")?"":"____________________________"}</div>`:"";
 
-   let shortAnswer=q.type==="Short Question"?
-    '<div class="answer-space"></div><div class="answer-space"></div>':"";
-
-   let longAnswer=q.type==="Long Question"?
-    '<div class="long-answer-space"></div><div class="long-answer-space"></div>':"";
-
-   let matching=q.type==="Matching"?
-    '<div class="answer-space"></div><div class="answer-space"></div>':"";
-
-   let translation=q.type==="Translation"?
-    '<div class="long-answer-space"></div>':"";
-
-   let grammar=q.type==="Grammar / Definitions"?
-    '<div class="answer-space"></div><div class="answer-space"></div>':"";
+   /* Sample style: no unnecessary answer lines */
+   let shortAnswer="";
+   let longAnswer="";
+   let matching="";
+   let translation="";
+   let grammar="";
 
    return `
     <div class="question">
