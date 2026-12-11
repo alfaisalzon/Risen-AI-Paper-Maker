@@ -70,6 +70,7 @@ button:active{opacity:.8}
  gap:6px;margin-top:7px;
 }
 .hidden{display:none!important}
+
 #paper{
  width:210mm;min-height:297mm;background:white;
  margin:15px auto;padding:12mm;
@@ -117,57 +118,119 @@ button:active{opacity:.8}
 .paper-question{
  font-size:14px;line-height:1.35;
 }
+
+/* MCQ: options directly below question */
 .mcq-item{
- margin:4px 0 7px;
+ display:block;
+ margin:3px 0 6px;
+ padding:0;
  break-inside:avoid;
 }
-.mcq-text{display:block;margin:0;padding:0;line-height:1.2}
+.mcq-text{
+ display:block;
+ margin:0;
+ padding:0;
+ line-height:1.2;
+}
 .mcq-options{
- display:flex;flex-wrap:wrap;
- gap:1px 13px;
- margin:2px 0 0 20px;
- padding:0;line-height:1.2;
+ display:flex;
+ flex-wrap:wrap;
+ gap:0 12px;
+ margin:1px 0 0 20px;
+ padding:0;
+ line-height:1.2;
 }
 .mcq-option{white-space:normal}
-.inline-section{line-height:1.8}
+
+/* Short, Long and Grammar: inline flow */
+.inline-section{
+ display:block;
+ line-height:1.65;
+ margin:2px 0 5px;
+}
 .inline-item{
  display:inline;
- margin-right:12px;
+ margin:0 10px 0 0;
 }
-.inline-item::after{content:"   "}
+
+/* True False: boxes stay beside the statement */
 .tf-item{
- display:flex;align-items:baseline;
- flex-wrap:nowrap;gap:8px;
- margin:5px 0;line-height:1.45;
+ display:flex;
+ flex-wrap:nowrap;
+ align-items:baseline;
+ gap:7px;
+ margin:4px 0;
+ line-height:1.4;
  break-inside:avoid;
 }
-.tf-statement{flex:0 1 auto}
-.tf-options{
- display:inline-flex;align-items:center;
- gap:9px;white-space:nowrap;flex-shrink:0;
+.tf-statement{
+ flex:0 1 auto;
+ min-width:0;
+ overflow-wrap:break-word;
 }
-.tf-choice{display:inline-flex;align-items:center;gap:3px}
+.tf-options{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ white-space:nowrap;
+ flex:0 0 auto;
+}
+.tf-choice{
+ display:inline-flex;
+ align-items:center;
+ gap:3px;
+ white-space:nowrap;
+}
 .tf-box{
- display:inline-block;width:12px;height:12px;
- border:1px solid #111;vertical-align:middle;
+ display:inline-block;
+ width:12px;
+ height:12px;
+ border:1px solid #111;
+ vertical-align:middle;
  flex-shrink:0;
 }
-.fill-item,.match-item,.translation-item{
- margin:5px 0;line-height:1.5;
+
+/* Fill in the blanks */
+.fill-section{
+ line-height:1.7;
+}
+.fill-item{
+ display:inline;
+ margin:0 12px 0 0;
+}
+
+/* Matching */
+.match-item{
+ margin:4px 0;
+ line-height:1.4;
 }
 .match-box{
- display:inline-block;width:55px;height:17px;
- border:1px solid #222;vertical-align:middle;
+ display:inline-block;
+ width:55px;
+ height:17px;
+ border:1px solid #222;
+ vertical-align:middle;
  margin-left:5px;
 }
-.answer-line{display:none}
+
+/* Translation */
+.translation-item{
+ margin:4px 0;
+ line-height:1.45;
+}
+
+/* Footer preserved */
 .paper-footer{
- text-align:center;border-top:1px solid #aaa;
- margin-top:25px;padding-top:7px;font-size:11px;
+ text-align:center;
+ border-top:1px solid #aaa;
+ margin-top:25px;
+ padding-top:7px;
+ font-size:11px;
 }
 .rtl{direction:rtl;text-align:right;font-family:Jameel,serif}
 .ltr{direction:ltr;text-align:left}
 .center{text-align:center}
+
 @media(max-width:600px){
  .grid,.btns,.type-buttons{grid-template-columns:1fr 1fr}
  #paper{width:100%;min-height:0;margin:10px auto;padding:7mm}
@@ -176,6 +239,7 @@ button:active{opacity:.8}
  .student-details{font-size:10px;gap:3px}
  .paper-question{font-size:12px}
 }
+
 @media print{
  @page{size:A4;margin:0}
  body{background:white}
@@ -214,8 +278,10 @@ button:active{opacity:.8}
 </select></div>
 <div><label>English Font</label>
 <select id="englishFont">
-<option>Arial</option><option>Times New Roman</option>
-<option>Georgia</option><option>Verdana</option>
+<option>Arial</option>
+<option>Times New Roman</option>
+<option>Georgia</option>
+<option>Verdana</option>
 </select></div>
 </div>
 </div>
@@ -273,13 +339,16 @@ button:active{opacity:.8}
 <div class="paper-school" id="pSchool">The Risen High School</div>
 <div class="paper-title" id="pExam">Question Paper</div>
 <div class="paper-meta" id="pMeta"></div>
+
 <div class="student-details">
 <div>Name: __________________</div>
 <div>Roll No: __________</div>
 <div>Section: ________</div>
 <div>Date: __________</div>
 </div>
+
 <div id="paperQuestions"></div>
+
 <div class="paper-footer">The Risen High School</div>
 </div>
 <img id="watermark" class="watermark hidden">
@@ -305,8 +374,11 @@ const order=["mcq","short","long","tf","fill","matching","translation","grammar"
 
 function addQuestion(type){
  const q={
-  id:nextId++,type,text:"",
-  options:["","","",""],marks:1
+  id:nextId++,
+  type,
+  text:"",
+  options:["","","",""],
+  marks:1
  };
  questions.push(q);
  renderEditor();
@@ -315,16 +387,22 @@ function addQuestion(type){
 
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
 function renderEditor(){
  const editor=document.getElementById("editor");
  editor.innerHTML="";
+
  questions.forEach((q,index)=>{
   const card=document.createElement("div");
   card.className="question-card";
+
   card.innerHTML=`
    <div class="card-top">
     <strong>${types[q.type]} #${index+1}</strong>
@@ -334,24 +412,30 @@ function renderEditor(){
      <button class="delete" onclick="deleteQuestion(${q.id})">Delete</button>
     </div>
    </div>
+
    <label>Question</label>
    <textarea oninput="changeText(${q.id},this.value)" placeholder="یہاں سوال لکھیں...">${escapeHTML(q.text)}</textarea>
+
    ${q.type==="mcq"?`
     <div class="options-editor">
      ${["A","B","C","D"].map((letter,i)=>`
-      <div><label>Option ${letter}</label>
-      <input value="${escapeHTML(q.options[i])}"
-       oninput="changeOption(${q.id},${i},this.value)"
-       placeholder="Option ${letter}"></div>
+      <div>
+       <label>Option ${letter}</label>
+       <input value="${escapeHTML(q.options[i])}"
+        oninput="changeOption(${q.id},${i},this.value)"
+        placeholder="Option ${letter}">
+      </div>
      `).join("")}
     </div>
    `:""}
+
    <div style="max-width:150px;margin-top:7px">
     <label>Marks</label>
     <input type="number" min="0" value="${q.marks}"
      oninput="changeMarks(${q.id},this.value)">
    </div>
   `;
+
   editor.appendChild(card);
  });
 }
@@ -361,25 +445,34 @@ function changeText(id,value){
  if(q)q.text=value;
  updatePaper();
 }
+
 function changeOption(id,index,value){
  const q=questions.find(x=>x.id===id);
  if(q)q.options[index]=value;
  updatePaper();
 }
+
 function changeMarks(id,value){
  const q=questions.find(x=>x.id===id);
  if(q)q.marks=value;
  updatePaper();
 }
+
 function deleteQuestion(id){
  questions=questions.filter(q=>q.id!==id);
- renderEditor();updatePaper();
+ renderEditor();
+ updatePaper();
 }
+
 function moveQuestion(index,direction){
  const target=index+direction;
  if(target<0||target>=questions.length)return;
- [questions[index],questions[target]]=[questions[target],questions[index]];
- renderEditor();updatePaper();
+
+ [questions[index],questions[target]]=
+ [questions[target],questions[index]];
+
+ renderEditor();
+ updatePaper();
 }
 
 function getValue(id){
@@ -391,10 +484,17 @@ function getQuestionClass(){
 }
 
 function updatePaper(){
- document.getElementById("pSchool").textContent=getValue("school")||"The Risen High School";
- document.getElementById("pExam").textContent=getValue("exam")||"Question Paper";
- document.getElementById("pSchool").style.fontFamily=getValue("englishFont");
- document.getElementById("paper").style.fontFamily=getValue("englishFont");
+ document.getElementById("pSchool").textContent=
+  getValue("school")||"The Risen High School";
+
+ document.getElementById("pExam").textContent=
+  getValue("exam")||"Question Paper";
+
+ document.getElementById("pSchool").style.fontFamily=
+  getValue("englishFont");
+
+ document.getElementById("paper").style.fontFamily=
+  getValue("englishFont");
 
  const meta=[
   ["Class",getValue("className")],
@@ -404,6 +504,7 @@ function updatePaper(){
   ["Date",getValue("date")],
   ["Teacher",getValue("teacher")]
  ];
+
  document.getElementById("pMeta").innerHTML=meta
   .filter(x=>x[1])
   .map(x=>`<div><b>${escapeHTML(x[0])}:</b> ${escapeHTML(x[1])}</div>`)
@@ -411,100 +512,140 @@ function updatePaper(){
 
  const output=document.getElementById("paperQuestions");
  output.innerHTML="";
+
  let partNumber=0;
 
  order.forEach(type=>{
-  const group=questions.filter(q=>q.type===type&&q.text.trim()!=="");
+  const group=questions.filter(
+   q=>q.type===type && q.text.trim()!==""
+  );
+
   if(!group.length)return;
 
-  if(partNumber===0){
-   partNumber=1;
-   output.innerHTML+=`<div class="part-title">Part I</div>`;
-  }else{
-   output.innerHTML+=`<div class="part-title">Part ${roman(partNumber+1)}</div>`;
-   partNumber++;
-  }
+  partNumber++;
 
-  output.innerHTML+=`<div class="section-title">${escapeHTML(types[type])}</div>`;
+  output.innerHTML+=`
+   <div class="part-title">Part ${roman(partNumber)}</div>
+   <div class="section-title">${escapeHTML(types[type])}</div>
+  `;
 
   const lang=getQuestionClass();
 
+  /* MCQ */
   if(type==="mcq"){
    group.forEach((q,i)=>{
-    const options=q.options.map((op,j)=>op.trim()?`
-     <span class="mcq-option">(${String.fromCharCode(65+j)}) ${escapeHTML(op)}</span>
-    `:"").join("");
+    const options=q.options.map((op,j)=>
+     op.trim()?`
+      <span class="mcq-option">
+       (${String.fromCharCode(65+j)}) ${escapeHTML(op)}
+      </span>
+     `:""
+    ).join("");
+
     output.innerHTML+=`
      <div class="mcq-item paper-question ${lang}">
-      <div class="mcq-text"><b>${i+1}.</b> ${escapeHTML(q.text)}</div>
+      <div class="mcq-text">
+       <b>${i+1}.</b> ${escapeHTML(q.text)}
+      </div>
       <div class="mcq-options">${options}</div>
-     </div>`;
+     </div>
+    `;
    });
   }
 
+  /* TRUE / FALSE */
   else if(type==="tf"){
    group.forEach((q,i)=>{
     output.innerHTML+=`
      <div class="tf-item paper-question ${lang}">
-      <span class="tf-statement"><b>${i+1}.</b> ${escapeHTML(q.text)}</span>
-      <span class="tf-options">
-       <span class="tf-choice"><span class="tf-box"></span> True</span>
-       <span class="tf-choice"><span class="tf-box"></span> False</span>
+      <span class="tf-statement">
+       <b>${i+1}.</b> ${escapeHTML(q.text)}
       </span>
-     </div>`;
+
+      <span class="tf-options">
+       <span class="tf-choice">
+        <span class="tf-box"></span> True
+       </span>
+       <span class="tf-choice">
+        <span class="tf-box"></span> False
+       </span>
+      </span>
+     </div>
+    `;
    });
   }
 
+  /* FILL IN THE BLANKS */
   else if(type==="fill"){
+   output.innerHTML+=`<div class="fill-section paper-question ${lang}">`;
+
    group.forEach((q,i)=>{
     output.innerHTML+=`
-     <div class="fill-item paper-question ${lang}">
+     <span class="fill-item">
       <b>${i+1}.</b> ${escapeHTML(q.text)}
-     </div>`;
+     </span>
+    `;
    });
+
+   output.innerHTML+="</div>";
   }
 
+  /* MATCHING */
   else if(type==="matching"){
    group.forEach((q,i)=>{
     output.innerHTML+=`
      <div class="match-item paper-question ${lang}">
       <b>${i+1}.</b> ${escapeHTML(q.text)}
       <span class="match-box"></span>
-     </div>`;
+     </div>
+    `;
    });
   }
 
+  /* TRANSLATION */
   else if(type==="translation"){
    group.forEach((q,i)=>{
     output.innerHTML+=`
      <div class="translation-item paper-question ${lang}">
-      <b>${i+1}.</b> ${escapeHTML(q.text).replace(/\n/g,"<br>")}
-     </div>`;
+      <b>${i+1}.</b>
+      ${escapeHTML(q.text).replace(/\n/g,"<br>")}
+     </div>
+    `;
    });
   }
 
+  /* SHORT, LONG, GRAMMAR */
   else{
-   output.innerHTML+=`<div class="inline-section paper-question ${lang}">`;
+   output.innerHTML+=`
+    <div class="inline-section paper-question ${lang}">
+   `;
+
    group.forEach((q,i)=>{
     output.innerHTML+=`
      <span class="inline-item">
       <b>${i+1}.</b> ${escapeHTML(q.text)}
-     </span>`;
+     </span>
+    `;
    });
+
    output.innerHTML+="</div>";
   }
  });
 
  if(!questions.some(q=>q.text.trim())){
-  output.innerHTML="<p style='text-align:center;color:#888'>Questions will appear here.</p>";
+  output.innerHTML=
+   "<p style='text-align:center;color:#888'>Questions will appear here.</p>";
  }
 
  const watermark=document.getElementById("watermark");
+
  if(logoData){
   watermark.src=logoData;
   watermark.classList.remove("hidden");
-  watermark.style.opacity=Math.max(0,Math.min(50,Number(getValue("waterOpacity"))))/100;
-  watermark.style.width=Math.max(10,Math.min(100,Number(getValue("waterSize"))))+"%";
+  watermark.style.opacity=
+   Math.max(0,Math.min(50,Number(getValue("waterOpacity"))))/100;
+  watermark.style.width=
+   Math.max(10,Math.min(100,Number(getValue("waterSize"))))+"%";
  }else{
   watermark.classList.add("hidden");
  }
@@ -517,65 +658,99 @@ function roman(n){
 document.getElementById("logoUpload").addEventListener("change",function(e){
  const file=e.target.files[0];
  if(!file)return;
+
  const reader=new FileReader();
+
  reader.onload=()=>{
   logoData=reader.result;
   updatePaper();
  };
+
  reader.readAsDataURL(file);
 });
 
-["school","className","subject","exam","time","totalMarks","date","teacher",
- "language","englishFont","waterOpacity","waterSize"].forEach(id=>{
+[
+ "school","className","subject","exam","time","totalMarks","date","teacher",
+ "language","englishFont","waterOpacity","waterSize"
+].forEach(id=>{
  document.getElementById(id).addEventListener("input",updatePaper);
  document.getElementById(id).addEventListener("change",updatePaper);
 });
 
 function savePaper(){
  const data={
-  questions,nextId,logoData,
+  questions,
+  nextId,
+  logoData,
   fields:{}
  };
- ["school","className","subject","exam","time","totalMarks","date","teacher",
-  "language","englishFont","waterOpacity","waterSize"].forEach(id=>{
+
+ [
+  "school","className","subject","exam","time","totalMarks","date","teacher",
+  "language","englishFont","waterOpacity","waterSize"
+ ].forEach(id=>{
   data.fields[id]=getValue(id);
  });
+
  localStorage.setItem("risenPapers",JSON.stringify(data));
  alert("Paper saved successfully!");
 }
 
 function loadPaper(){
  const raw=localStorage.getItem("risenPapers");
- if(!raw){alert("No saved paper found.");return}
+
+ if(!raw){
+  alert("No saved paper found.");
+  return;
+ }
+
  try{
   const data=JSON.parse(raw);
+
   questions=data.questions||[];
   nextId=data.nextId||1;
   logoData=data.logoData||"";
+
   Object.entries(data.fields||{}).forEach(([id,value])=>{
-   if(document.getElementById(id))document.getElementById(id).value=value;
+   if(document.getElementById(id)){
+    document.getElementById(id).value=value;
+   }
   });
-  renderEditor();updatePaper();
+
+  renderEditor();
+  updatePaper();
+
   alert("Paper loaded!");
- }catch(e){alert("Saved paper could not be loaded.");}
+ }catch(e){
+  alert("Saved paper could not be loaded.");
+ }
 }
 
 function clearAll(){
  if(!confirm("کیا آپ تمام سوالات ختم کرنا چاہتے ہیں؟"))return;
- questions=[];nextId=1;
- renderEditor();updatePaper();
+
+ questions=[];
+ nextId=1;
+
+ renderEditor();
+ updatePaper();
 }
 
 async function downloadPNG(){
  const paper=document.getElementById("paper");
+
  try{
   const canvas=await html2canvas(paper,{
-   scale:2,useCORS:true,backgroundColor:"#ffffff"
+   scale:2,
+   useCORS:true,
+   backgroundColor:"#ffffff"
   });
+
   const link=document.createElement("a");
   link.download="Risen-Paper.png";
   link.href=canvas.toDataURL("image/png");
   link.click();
+
  }catch(e){
   alert("PNG بنانے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔");
  }
