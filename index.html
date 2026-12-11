@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#176b55">
-<title>Risen AI Paper Maker | The Risen High School</title>
+<title>Risen Paper Maker | The Risen High School</title>
 
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
@@ -100,9 +100,8 @@ textarea{min-height:65px;resize:vertical}
 <body>
 
 <header>
-<h1>RISEN AI PAPER MAKER</h1>
+<h1>RISEN PAPER MAKER</h1>
 <p>The Risen High School</p>
-<p>AI Powered Examination System</p>
 </header>
 
 <nav>
@@ -226,32 +225,6 @@ textarea{min-height:65px;resize:vertical}
 </div>
 
 <div id="sections"></div>
-
-<h3>AI Question Generator</h3>
-<label>Cloudflare Worker URL</label>
-<input id="workerUrl" placeholder="https://your-worker.workers.dev">
-<div class="row">
-<div>
-<label>Question Type</label>
-<select id="aiType">
-<option>All</option><option>MCQ</option>
-<option>Short Question</option><option>Long Question</option>
-<option>True / False</option><option>Fill in the Blanks</option>
-</select>
-</div>
-<div>
-<label>Difficulty</label>
-<select id="difficulty"><option>Easy</option><option>Medium</option><option>Hard</option></select>
-</div>
-</div>
-<label>Chapter / Topic</label>
-<textarea id="aiTopic" placeholder="Enter topic or chapter..."></textarea>
-<div class="row">
-<div><label>Questions</label><input id="aiCount" type="number" value="10"></div>
-<div><label>Marks per Question</label><input id="aiMarks" type="number" value="1"></div>
-</div>
-<button id="aiButton" onclick="generateAI()">Generate with AI</button>
-<div id="status"></div>
 
 <h3>Save / Export</h3>
 <div class="actions">
@@ -589,52 +562,6 @@ $("logoInput").addEventListener("change",e=>{
  r.onload=()=>{logoData=r.result;renderPaper();};
  r.readAsDataURL(f);
 });
-
-async function generateAI(){
- let url=$("workerUrl").value.trim();
- let topic=$("aiTopic").value.trim();
- if(!url||!topic){alert("Enter Worker URL and topic.");return;}
- $("aiButton").disabled=true;
- $("status").textContent="Generating questions...";
- try{
-  let response=await fetch(url.replace(/\/$/,"")+"/generate",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    className:$("className").value,
-    subject:$("subject").value,
-    language:$("language").value,
-    topic,type:$("aiType").value,
-    difficulty:$("difficulty").value,
-    count:Number($("aiCount").value),
-    marks:Number($("aiMarks").value)
-   })
-  });
-  if(!response.ok)throw Error("Worker error "+response.status);
-  let data=await response.json();
-  if(!Array.isArray(data.questions))throw Error("Invalid response");
-  let si=Number($("activeSection").value);
-  if(!sections[si]){
-   addSection();
-   si=sections.length-1;
-  }
-  data.questions.forEach(q=>{
-   let type=q.type||$("aiType").value;
-   if(type==="All"||!TYPES.includes(type))type="Short Question";
-   sections[si].questions.push({
-    id:nextId++,type,
-    text:q.text||q.question||"",
-    marks:q.marks??$("aiMarks").value,
-    options:Array.isArray(q.options)?q.options:["","","",""],
-    answer:q.answer||""
-   });
-  });
-  renderEditors();renderPaper();
-  $("status").textContent="AI questions added.";
- }catch(e){
-  $("status").textContent="AI Error: "+e.message;
-  alert("AI generation failed. Check Worker URL and configuration.");
- }finally{$("aiButton").disabled=false;}
-}
 
 // All settings update the preview instantly.
 [
