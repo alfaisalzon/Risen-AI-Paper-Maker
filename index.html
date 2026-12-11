@@ -10,13 +10,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
-/* JAMEEL NOORI NASTALEEQ - LOCAL FONT FILE */
+/* JAMEEL NOORI NASTALEEQ - CDN FONT */
 @font-face{
   font-family:'Jameel';
-  src:url('./jameel.ttf') format('truetype');
+  src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
   font-weight:400;
   font-style:normal;
-  font-display:block;
+  font-display:swap;
 }
 
 /* Urdu Nastaleeq rendering support */
@@ -729,7 +729,7 @@ const fieldIds=[
  "waterOpacity","waterSize","partMarks","questionMarks"
 ];
 
-/* LOAD AND CHECK LOCAL JAMEEL FONT */
+/* LOAD AND CHECK CDN JAMEEL FONT */
 async function loadJameelFont(){
  const status=document.getElementById("fontStatus");
 
@@ -749,10 +749,10 @@ async function loadJameelFont(){
    return true;
   }
 
-  throw new Error("jameel.ttf could not be loaded.");
+  throw new Error("CDN font could not be loaded.");
 
  }catch(error){
-  status.textContent="Font Load Error: Check that jameel.ttf is in the same folder as this HTML file.";
+  status.textContent="Font could not be loaded. Check your internet connection.";
   console.error(error);
   return false;
  }
