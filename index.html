@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#176b55">
 <title>Risen Paper Maker | The Risen High School</title>
+
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 
 <style>
@@ -31,17 +32,16 @@ h2{color:var(--green);font-size:19px;margin:0 0 13px}
 h3{color:var(--green);font-size:16px;margin:18px 0 8px}
 label{display:block;font-size:13px;font-weight:bold;margin:9px 0 5px}
 input,select,textarea{width:100%;padding:10px;border:1px solid #ccd7d1;border-radius:7px;font:14px Arial;background:white}
-textarea{min-height:65px;resize:vertical}
+textarea{min-height:60px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
 .checks{display:flex;gap:12px;flex-wrap:wrap}
 .checks label{display:flex;align-items:center;gap:5px;font-weight:normal}
 .checks input{width:auto}
 .small{font-size:12px;color:#6a7770}
-.section-editor{border:1px solid #dbe5df;padding:12px;border-radius:9px;margin:13px 0}
-.question-card{background:#f4f7f5;border-radius:8px;padding:11px;margin:10px 0;border:1px solid #e0e8e3}
+.question-card{background:#f4f7f5;border-radius:8px;padding:11px;margin:9px 0;border:1px solid #e0e8e3}
 .question-card textarea{margin:5px 0}
-.type-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.type-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
 .type-buttons button{min-height:43px}
 .type-badge{background:#dceee5;color:#176b55;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:bold}
 #status{font-size:13px;color:var(--green);margin:8px 0}
@@ -55,8 +55,8 @@ textarea{min-height:65px;resize:vertical}
 }
 .watermark{
  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
- width:48%;max-height:60%;object-fit:contain;
- opacity:.09;pointer-events:none;z-index:0;
+ width:48%;max-height:60%;object-fit:contain;opacity:.09;
+ pointer-events:none;z-index:0;
 }
 .paper-content{position:relative;z-index:1}
 
@@ -76,79 +76,74 @@ textarea{min-height:65px;resize:vertical}
 }
 .paper-meta-grid{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:5px;margin:8px 0 7px;
+ gap:6px;margin:10px 0 8px;
 }
 .meta-box{
- border:1px solid #444;min-height:29px;padding:5px 4px;
- text-align:center;font-size:13px;line-height:1.25;overflow-wrap:anywhere;
+ border:1px solid #444;min-height:30px;padding:6px 4px;
+ text-align:center;font-size:13px;line-height:1.3;overflow-wrap:anywhere;
 }
 .student-row{
  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
- margin:7px 0 9px;border:1px solid #444;
+ margin:9px 0 13px;border:1px solid #444;
 }
 .student-box{
- border-right:1px solid #444;padding:7px 6px;
- min-height:32px;font-size:12px;
+ border-right:1px solid #444;padding:9px 6px;
+ min-height:35px;font-size:12px;
 }
 .student-box:last-child{border-right:0}
 
-/* SECTION HEADINGS */
-.paper-section{margin:7px 0 9px}
+/* AUTOMATIC PART HEADINGS */
+.paper-section{margin:10px 0 12px}
 .section-heading{
  text-align:left;font-weight:bold;font-size:19px;
- padding:0 0 2px;margin:0 0 3px;
+ padding:0 0 3px;margin:0 0 5px;
  border-bottom:1px solid #555;line-height:1.3;
- white-space:normal;overflow-wrap:anywhere;
 }
-.section-heading .section-marks{font-size:13px;font-weight:normal}
 
-/* QUESTIONS: COMPACT SPACING */
-.questions-list{display:block}
-.questions-list.short-grid{
+/* QUESTIONS: COMPACT TWO COLUMNS */
+.questions-grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- column-gap:18px;
- row-gap:2px;
+ column-gap:22px;
+ row-gap:5px;
  align-items:start;
 }
+.questions-one-column{
+ display:grid;
+ grid-template-columns:1fr;
+ row-gap:5px;
+}
 .question{
- margin:0;
- padding:0;
- line-height:1.35;
- font-size:14px;
- break-inside:avoid;
- min-width:0;
+ margin:0;padding:0;line-height:1.4;
+ font-size:14px;break-inside:avoid;min-width:0;
 }
 .question-text{
- white-space:pre-wrap;
- margin:0;
- padding:0;
- line-height:1.35;
- overflow-wrap:anywhere;
+ white-space:pre-wrap;margin:0;padding:0;
+ line-height:1.4;overflow-wrap:anywhere;
 }
 .question-number{
- font-weight:bold;
- display:inline-block;
- min-width:30px;
+ font-weight:bold;display:inline-block;min-width:32px;
 }
 .question-marks{font-weight:bold;white-space:nowrap;font-size:12px}
 
-/* MCQ OPTIONS RIGHT UNDER QUESTION */
+/* MCQ OPTIONS DIRECTLY UNDER QUESTION */
 .options{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:0 8px;
- margin:0 0 2px 30px;
+ column-gap:8px;
+ row-gap:0;
+ margin:1px 0 0 32px;
  padding:0;
- line-height:1.2;
 }
 .option-line{
- padding:0;
- margin:0;
- line-height:1.2;
+ padding:0;margin:0;
+ line-height:1.3;
+ font-size:13px;
+ overflow-wrap:anywhere;
 }
 
-/* NO AUTOMATIC ANSWER LINES OR LARGE EMPTY SPACES */
+/* NO FORCED ANSWER LINES */
+.answer-space,.long-answer-space{display:none!important}
 
 /* TRUE FALSE */
 .tf-options{
@@ -157,11 +152,11 @@ textarea{min-height:65px;resize:vertical}
  direction:ltr;vertical-align:middle;
 }
 .tf-option{
- display:inline-flex;align-items:center;gap:4px;
- white-space:nowrap;font-size:13px;
+ display:inline-flex;align-items:center;gap:3px;
+ white-space:nowrap;font-size:12px;
 }
 .tf-box{
- display:inline-block;width:14px;height:14px;
+ display:inline-block;width:13px;height:13px;
  border:1.5px solid #111;vertical-align:middle;flex-shrink:0;
 }
 
@@ -176,9 +171,8 @@ textarea{min-height:65px;resize:vertical}
  gap:8px;padding-top:4px;font-size:10px;
 }
 .urdu-text{
- font-family:Jameel,serif!important;
- direction:rtl!important;text-align:right!important;
- font-size:19px!important;line-height:1.55!important;
+ font-family:Jameel,serif!important;direction:rtl!important;
+ text-align:right!important;font-size:19px!important;line-height:1.7!important;
 }
 .english-text{
  font-family:Arial,sans-serif!important;
@@ -186,9 +180,8 @@ textarea{min-height:65px;resize:vertical}
 }
 .mixed-text{direction:auto;text-align:start}
 .urdu-editor{
- font-family:Jameel,serif!important;
- direction:rtl!important;text-align:right!important;
- font-size:19px!important;line-height:2!important;
+ font-family:Jameel,serif!important;direction:rtl!important;
+ text-align:right!important;font-size:19px!important;line-height:2!important;
 }
 [hidden]{display:none!important}
 
@@ -198,23 +191,23 @@ textarea{min-height:65px;resize:vertical}
  .paper{padding:25px 16px 65px;min-height:900px}
  .student-row{grid-template-columns:2fr 1fr 1fr 1fr}
  .student-box{font-size:10px;padding:7px 3px}
- .questions-list.short-grid{column-gap:12px;row-gap:2px}
- .question{font-size:13px;line-height:1.35}
- .question-number{min-width:24px}
- .options{margin-left:24px;gap:0 5px}
+ .questions-grid{column-gap:14px}
+ .question{font-size:13px}
+ .question-number{min-width:25px}
+ .options{margin-left:25px;column-gap:5px}
 }
 @media(max-width:420px){
  .paper-meta-grid{gap:4px}
  .meta-box{font-size:11px;padding:5px 2px}
- .questions-list.short-grid{column-gap:9px;row-gap:2px}
- .question{font-size:12px;line-height:1.35}
- .question-text{line-height:1.35}
+ .questions-grid{column-gap:9px;row-gap:5px}
+ .question{font-size:12px;line-height:1.4}
+ .question-text{line-height:1.4}
  .question-number{min-width:21px}
+ .options{margin-left:21px;column-gap:3px}
+ .option-line{font-size:11px;line-height:1.3}
  .tf-options{gap:4px;margin-inline-start:2px}
  .tf-option{font-size:10px}
  .tf-box{width:11px;height:11px}
- .options{margin-left:21px;gap:0 4px}
- .option-line{font-size:11px}
 }
 @media print{
  @page{size:A4;margin:10mm}
@@ -237,12 +230,13 @@ textarea{min-height:65px;resize:vertical}
  }
  .paper-section{break-inside:auto}
  .question{break-inside:avoid}
- .questions-list.short-grid{break-inside:auto}
+ .questions-grid{break-inside:auto}
 }
 </style>
 </head>
 
 <body>
+
 <header>
 <h1>RISEN PAPER MAKER</h1>
 <p>The Risen High School</p>
@@ -266,147 +260,135 @@ textarea{min-height:65px;resize:vertical}
 <input id="school" value="The Risen High School">
 
 <div class="row">
-<div>
-<label>Class</label>
-<select id="className">
-<option>Playgroup</option><option>Nursery</option><option>Prep</option>
-<option>1st</option><option>2nd</option><option>3rd</option>
-<option>4th</option><option>5th</option><option>6th</option>
-<option>7th</option><option>8th</option><option>9th</option>
-<option>10th</option><option>11th</option><option>12th</option>
-<option>FA Part 1</option><option>FA Part 2</option>
-</select>
-</div>
-<div>
-<label>Subject</label>
-<input id="subject" placeholder="Subject">
-</div>
-</div>
-
-<div class="row">
-<div>
-<label>Exam Name</label>
-<input id="exam" value="Annual Exams 2026-27">
-</div>
-<div>
-<label>Question Language</label>
-<select id="language">
-<option value="English">English</option>
-<option value="Urdu">اردو</option>
-<option value="Mixed">Urdu + English</option>
-</select>
-</div>
+ <div>
+  <label>Class</label>
+  <select id="className">
+   <option>Playgroup</option><option>Nursery</option><option>Prep</option>
+   <option>1st</option><option>2nd</option><option>3rd</option>
+   <option>4th</option><option>5th</option><option>6th</option>
+   <option>7th</option><option>8th</option><option>9th</option>
+   <option>10th</option><option>11th</option><option>12th</option>
+   <option>FA Part 1</option><option>FA Part 2</option>
+  </select>
+ </div>
+ <div>
+  <label>Subject</label>
+  <input id="subject" placeholder="Subject">
+ </div>
 </div>
 
 <div class="row">
-<div><label>Time</label><input id="time" value="2 Hours"></div>
-<div><label>Total Marks</label><input id="totalMarks" type="number" value="75"></div>
+ <div>
+  <label>Exam Name</label>
+  <input id="exam" value="Annual Exams 2026-27">
+ </div>
+ <div>
+  <label>Question Language</label>
+  <select id="language">
+   <option value="English">English</option>
+   <option value="Urdu">اردو</option>
+   <option value="Mixed">Urdu + English</option>
+  </select>
+ </div>
 </div>
 
 <div class="row">
-<div><label>Paper Date</label><input id="paperDate" type="text" placeholder="11/10/2026"></div>
-<div><label>Teacher Name</label><input id="principal" value="Sir Rana Faisal"></div>
+ <div><label>Time</label><input id="time" value="2 Hours"></div>
+ <div><label>Total Marks</label><input id="totalMarks" type="number" value="75"></div>
+</div>
+
+<div class="row">
+ <div><label>Paper Date</label><input id="paperDate" type="text" placeholder="11/10/2026"></div>
+ <div><label>Teacher Name</label><input id="principal" value="Sir Rana Faisal"></div>
 </div>
 
 <h3>Student Details Boxes</h3>
 <div class="checks">
-<label><input type="checkbox" id="showName" checked> Name</label>
-<label><input type="checkbox" id="showClass" checked> Class</label>
-<label><input type="checkbox" id="showRoll" checked> Roll No.</label>
-<label><input type="checkbox" id="showSection" checked> Section</label>
-<label><input type="checkbox" id="showDate" checked> Date</label>
-<label><input type="checkbox" id="showSubject" checked> Subject</label>
+ <label><input type="checkbox" id="showName" checked> Name</label>
+ <label><input type="checkbox" id="showRoll" checked> Roll No.</label>
+ <label><input type="checkbox" id="showSection" checked> Section</label>
+ <label><input type="checkbox" id="showDate" checked> Date</label>
 </div>
 
 <h3>School Logo & Watermark</h3>
 <label>Upload Logo</label>
 <input type="file" id="logoInput" accept="image/*">
 <div class="row">
-<div><label>Transparency</label><input id="opacity" type="range" min=".02" max=".30" step=".01" value=".09"></div>
-<div>
-<label>Watermark Size</label>
-<select id="wmSize">
-<option value="35">Small</option>
-<option value="48" selected>Medium</option>
-<option value="65">Large</option>
-</select>
-</div>
+ <div>
+  <label>Transparency</label>
+  <input id="opacity" type="range" min=".02" max=".30" step=".01" value=".09">
+ </div>
+ <div>
+  <label>Watermark Size</label>
+  <select id="wmSize">
+   <option value="35">Small</option>
+   <option value="48" selected>Medium</option>
+   <option value="65">Large</option>
+  </select>
+ </div>
 </div>
 <button class="gray" onclick="removeLogo()">Remove Logo</button>
 
 <h3>Marks Settings</h3>
 <div class="checks">
-<label><input type="checkbox" id="showSectionMarks" checked> Section Marks</label>
-<label><input type="checkbox" id="showQuestionMarks"> Question Marks</label>
-<label><input type="checkbox" id="showTotal" checked> Total Marks</label>
+ <label><input type="checkbox" id="showQuestionMarks"> Question Marks</label>
+ <label><input type="checkbox" id="showTotal" checked> Total Marks</label>
 </div>
 
 <h3>English Font</h3>
 <select id="englishFont">
-<option>Arial</option>
-<option>Times New Roman</option>
-<option>Georgia</option>
-<option>Verdana</option>
+ <option>Arial</option>
+ <option>Times New Roman</option>
+ <option>Georgia</option>
+ <option>Verdana</option>
 </select>
 
-<h3>Add Section</h3>
-<p class="small">Section Heading mein sirf heading likhein, misal: MCQs, Short Questions, Long Questions ya Fill in the Blanks. Paper par Part I, Part II, Part III khud lag jayega.</p>
-<div class="row">
-<div><label>Section Heading</label><input id="newSectionName" value="MCQs"></div>
-<div><label>Section Marks</label><input id="newSectionMarks" type="number" placeholder="Optional"></div>
-</div>
-<button onclick="addSection()">+ Create New Section</button>
-
 <h3>Add Questions</h3>
-<p class="small">پہلے Section بنائیں، پھر اس میں اپنی مرضی کے سوالات شامل کریں۔</p>
+<p class="small">جس قسم کا سوال شامل کرنا ہو، صرف اس کا بٹن دبائیں۔ Section بنانے یا Select کرنے کی ضرورت نہیں۔</p>
 
-<div class="section-editor">
-<label>Select Section</label>
-<select id="activeSection"></select>
 <div class="type-buttons">
-<button onclick="addQuestion('MCQ')">+ MCQ</button>
-<button onclick="addQuestion('Short Question')">+ Short Question</button>
-<button onclick="addQuestion('Long Question')">+ Long Question</button>
-<button onclick="addQuestion('True / False')">+ True / False</button>
-<button onclick="addQuestion('Fill in the Blanks')">+ Fill in Blanks</button>
-<button onclick="addQuestion('Matching')">+ Matching</button>
-<button onclick="addQuestion('Translation')">+ Translation</button>
-<button onclick="addQuestion('Grammar / Definitions')">+ Grammar</button>
-</div>
+ <button onclick="addQuestion('MCQ')">+ MCQ</button>
+ <button onclick="addQuestion('Short Question')">+ Short Question</button>
+ <button onclick="addQuestion('Long Question')">+ Long Question</button>
+ <button onclick="addQuestion('True / False')">+ True / False</button>
+ <button onclick="addQuestion('Fill in the Blanks')">+ Fill in Blanks</button>
+ <button onclick="addQuestion('Matching')">+ Matching</button>
+ <button onclick="addQuestion('Translation')">+ Translation</button>
+ <button onclick="addQuestion('Grammar / Definitions')">+ Grammar</button>
 </div>
 
-<div id="sections"></div>
+<div id="questionsEditor"></div>
 
 <h3>Save / Export</h3>
 <div class="actions">
-<button onclick="savePaper()">Save Paper</button>
-<button onclick="downloadPNG()">Download PNG</button>
-<button onclick="window.print()">Print / PDF</button>
-<button class="red" onclick="clearPaper()">Clear All</button>
+ <button onclick="savePaper()">Save Paper</button>
+ <button onclick="downloadPNG()">Download PNG</button>
+ <button onclick="window.print()">Print / PDF</button>
+ <button class="red" onclick="clearPaper()">Clear All Questions</button>
 </div>
 <div id="status" aria-live="polite"></div>
 
 <h3>Saved Papers</h3>
 <div id="savedList"></div>
 <div class="actions">
-<button class="gray" onclick="exportBackup()">Export Backup</button>
-<button class="gray" onclick="$('importFile').click()">Import Backup</button>
-<input type="file" id="importFile" hidden accept=".json">
+ <button class="gray" onclick="exportBackup()">Export Backup</button>
+ <button class="gray" onclick="$('importFile').click()">Import Backup</button>
+ <input type="file" id="importFile" hidden accept=".json">
 </div>
 </section>
 
 <section class="panel preview-panel">
 <h2 class="preview-heading">Live Paper Preview</h2>
 <div class="paper" id="paper">
-<img id="watermark" class="watermark" hidden>
-<div id="paperContent" class="paper-content"></div>
-<footer class="paper-footer">
-<div class="footer-line">
-<span id="footerSchool">The Risen High School</span>
-<span id="footerTeacher">Teacher: Sir Rana Faisal</span>
-<span>Signature: __________</span>
-</div>
-</footer>
+ <img id="watermark" class="watermark" hidden>
+ <div id="paperContent" class="paper-content"></div>
+ <footer class="paper-footer">
+  <div class="footer-line">
+   <span id="footerSchool">The Risen High School</span>
+   <span id="footerTeacher">Teacher: Sir Rana Faisal</span>
+   <span>Signature: __________</span>
+  </div>
+ </footer>
 </div>
 </section>
 
@@ -415,159 +397,201 @@ textarea{min-height:65px;resize:vertical}
 
 <script>
 const $=id=>document.getElementById(id);
-const TYPES=["MCQ","Short Question","Long Question","True / False","Fill in the Blanks","Matching","Translation","Grammar / Definitions"];
-let sections=[];
+
+const TYPES=[
+ "MCQ",
+ "Short Question",
+ "Long Question",
+ "True / False",
+ "Fill in the Blanks",
+ "Matching",
+ "Translation",
+ "Grammar / Definitions"
+];
+
+const PART_TITLES={
+ "MCQ":"Multiple Choice Questions",
+ "Short Question":"Short Questions",
+ "Long Question":"Long Questions",
+ "True / False":"True / False",
+ "Fill in the Blanks":"Fill in the Blanks",
+ "Matching":"Matching",
+ "Translation":"Translation",
+ "Grammar / Definitions":"Grammar / Definitions"
+};
+
+let questions=[];
 let logoData="";
 let nextId=1;
 
 function esc(v){
  return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
 function goEditor(){
  $("editor").scrollIntoView({behavior:"smooth"});
 }
+
 function currentLanguage(){
  return $("language").value;
 }
+
 function questionClass(){
  return currentLanguage()==="Urdu"?"urdu-text":
  currentLanguage()==="English"?"english-text":"mixed-text";
 }
+
 function applyEditorFont(){
  let isUrdu=currentLanguage()==="Urdu";
+
  document.querySelectorAll(".question-input,.option-input").forEach(el=>{
   el.classList.toggle("urdu-editor",isUrdu);
   el.setAttribute("dir",isUrdu?"rtl":"ltr");
  });
 }
-function toRoman(num){
- const values=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
- let result="";
- values.forEach(([value,symbol])=>{
-  while(num>=value){
-   result+=symbol;
-   num-=value;
-  }
+
+function addQuestion(type){
+ questions.push({
+  id:nextId++,
+  type,
+  text:"",
+  marks:"",
+  options:["","","",""],
+  answer:""
  });
- return result;
-}
-function cleanSectionTitle(title){
- return String(title||"").replace(/^Part\s+[IVXLCDM]+\s*:\s*/i,"").trim();
+
+ renderEditors();
+ renderPaper();
+
+ let cards=document.querySelectorAll(".question-card");
+ if(cards.length)cards[cards.length-1].scrollIntoView({
+  behavior:"smooth",block:"nearest"
+ });
 }
 
-function addSection(){
- let name=$("newSectionName").value.trim()||"New Section";
- let marks=$("newSectionMarks").value;
- sections.push({id:nextId++,title:name,marks,questions:[]});
- $("newSectionName").value="Section "+String.fromCharCode(65+sections.length);
- $("newSectionMarks").value="";
- updateSectionSelect();
+function updateQ(id,key,val){
+ let q=questions.find(x=>x.id===id);
+ if(!q)return;
+ q[key]=val;
+ renderPaper();
+}
+
+function updateOption(id,index,val){
+ let q=questions.find(x=>x.id===id);
+ if(!q)return;
+ q.options[index]=val;
+ renderPaper();
+}
+
+function deleteQuestion(id){
+ questions=questions.filter(q=>q.id!==id);
  renderEditors();
  renderPaper();
 }
-function updateSectionSelect(){
- $("activeSection").innerHTML=sections.map((s,i)=>
- `<option value="${i}">${esc(s.title)}</option>`).join("");
-}
-function addQuestion(type){
- let si=Number($("activeSection").value);
- if(!sections[si]){
-  alert("Please create a section first.");
-  return;
- }
- sections[si].questions.push({
-  id:nextId++,type,text:"",marks:"",
-  options:["","","",""],answer:""
- });
- renderEditors();
- renderPaper();
-}
-function updateQ(si,qi,key,val){
- sections[si].questions[qi][key]=val;
- renderPaper();
-}
-function updateOption(si,qi,oi,val){
- sections[si].questions[qi].options[oi]=val;
- renderPaper();
-}
-function deleteQuestion(si,qi){
- sections[si].questions.splice(qi,1);
- renderEditors();
- renderPaper();
-}
-function deleteSection(si){
- if(!confirm("Delete this complete section?"))return;
- sections.splice(si,1);
- updateSectionSelect();
- renderEditors();
- renderPaper();
-}
-function updateSectionField(si,key,val){
- sections[si][key]=val;
- renderPaper();
-}
-function moveQuestion(si,qi,dir){
- let a=sections[si].questions;
- let n=qi+dir;
- if(n<0||n>=a.length)return;
- [a[qi],a[n]]=[a[n],a[qi]];
+
+function moveQuestion(id,dir){
+ let i=questions.findIndex(q=>q.id===id);
+ let n=i+dir;
+ if(i<0||n<0||n>=questions.length)return;
+
+ [questions[i],questions[n]]=[questions[n],questions[i]];
  renderEditors();
  renderPaper();
 }
 
 function renderEditors(){
- $("sections").innerHTML=sections.map((s,si)=>`
- <div class="section-editor">
- <b>${esc(s.title)}</b>
- <div class="row">
- <div>
- <label>Section Heading</label>
- <input value="${esc(s.title)}" oninput="updateSectionField(${si},'title',this.value)">
- </div>
- <div>
- <label>Section Marks</label>
- <input type="number" value="${esc(s.marks)}" oninput="updateSectionField(${si},'marks',this.value)">
- </div>
- </div>
- ${s.questions.map((q,qi)=>`
- <div class="question-card">
- <div class="actions">
- <span class="type-badge">${esc(q.type)}</span>
- <button class="gray" onclick="moveQuestion(${si},${qi},-1)">↑</button>
- <button class="gray" onclick="moveQuestion(${si},${qi},1)">↓</button>
- <button class="red" onclick="deleteQuestion(${si},${qi})">Delete</button>
- </div>
- <label>Question Text</label>
- <textarea class="question-input" dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
- oninput="updateQ(${si},${qi},'text',this.value)">${esc(q.text)}</textarea>
- <label>Question Marks</label>
- <input type="number" placeholder="Optional" value="${esc(q.marks)}"
- oninput="updateQ(${si},${qi},'marks',this.value)">
- ${q.type==="MCQ"?`
- <label>Four MCQ Options</label>
- <div class="row">
- ${q.options.map((o,oi)=>`
- <div>
- <label>Option ${"ABCD"[oi]}</label>
- <input class="option-input" dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
- value="${esc(o)}" placeholder="Option ${"ABCD"[oi]}"
- oninput="updateOption(${si},${qi},${oi},this.value)">
- </div>`).join("")}
- </div>`:""}
- ${q.type==="True / False"?`
- <p class="small">True / False کے خانے سوال کے سامنے خود ظاہر ہوں گے۔</p>`:""}
- ${q.type==="Fill in the Blanks"?`
- <p class="small">Use ______ inside the question to indicate the blank.</p>`:""}
- <label>Correct Answer (Optional)</label>
- <input value="${esc(q.answer)}" placeholder="Answer key"
- oninput="updateQ(${si},${qi},'answer',this.value)">
- </div>`).join("")}
- <button class="red" onclick="deleteSection(${si})">Delete Section</button>
- </div>`).join("");
+ $("questionsEditor").innerHTML=questions.map((q,index)=>`
+  <div class="question-card">
+   <div class="actions">
+    <span class="type-badge">${esc(q.type)}</span>
+    <button class="gray" onclick="moveQuestion(${q.id},-1)">↑</button>
+    <button class="gray" onclick="moveQuestion(${q.id},1)">↓</button>
+    <button class="red" onclick="deleteQuestion(${q.id})">Delete</button>
+   </div>
+
+   <label>Question ${index+1}</label>
+   <textarea class="question-input"
+    dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
+    placeholder="Write question here..."
+    oninput="updateQ(${q.id},'text',this.value)">${esc(q.text)}</textarea>
+
+   <div class="row">
+    <div>
+     <label>Question Marks</label>
+     <input type="number" placeholder="Optional"
+      value="${esc(q.marks)}"
+      oninput="updateQ(${q.id},'marks',this.value)">
+    </div>
+    <div>
+     <label>Correct Answer (Optional)</label>
+     <input placeholder="Answer key"
+      value="${esc(q.answer)}"
+      oninput="updateQ(${q.id},'answer',this.value)">
+    </div>
+   </div>
+
+   ${q.type==="MCQ"?`
+    <label>Four MCQ Options</label>
+    <div class="row">
+     ${q.options.map((o,oi)=>`
+      <div>
+       <label>Option ${"ABCD"[oi]}</label>
+       <input class="option-input"
+        dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
+        value="${esc(o)}"
+        placeholder="Option ${"ABCD"[oi]}"
+        oninput="updateOption(${q.id},${oi},this.value)">
+      </div>
+     `).join("")}
+    </div>
+   `:""}
+
+   ${q.type==="True / False"?`
+    <p class="small">True / False کے خانے سوال کے ساتھ خود ظاہر ہوں گے۔</p>
+   `:""}
+
+   ${q.type==="Fill in the Blanks"?`
+    <p class="small">سوال میں خالی جگہ کے لیے ______ استعمال کریں۔</p>
+   `:""}
+  </div>
+ `).join("");
+
  applyEditorFont();
+}
+
+function renderQuestion(q,number,qClass){
+ let questionText=`
+  <div class="${qClass} question-text">
+   <span class="question-number">${number}.</span>
+   ${esc(q.text).replace(/\n/g,"<br>")}
+
+   ${q.type==="True / False"?`
+    <span class="tf-options">
+     <span class="tf-option"><span class="tf-box"></span> True</span>
+     <span class="tf-option"><span class="tf-box"></span> False</span>
+    </span>
+   `:""}
+
+   ${$("showQuestionMarks").checked&&q.marks!==""?
+    `<span class="question-marks"> (${esc(q.marks)})</span>`:""}
+  </div>`;
+
+ let options=q.type==="MCQ"?`
+  <div class="options ${qClass}">
+   ${q.options.map((o,i)=>
+    `<div class="option-line">${"ABCD"[i]}) ${esc(o)}</div>`
+   ).join("")}
+  </div>
+ `:"";
+
+ return `
+  <div class="question">
+   ${questionText}
+   ${options}
+  </div>
+ `;
 }
 
 function renderPaper(){
@@ -578,132 +602,166 @@ function renderPaper(){
  $("watermark").style.opacity=$("opacity").value;
  $("watermark").style.width=$("wmSize").value+"%";
  $("watermark").hidden=!logoData;
+
  if(logoData)$("watermark").src=logoData;
 
  $("footerSchool").textContent=$("school").value||"";
  $("footerTeacher").textContent="Teacher: "+($("principal").value||"");
 
- let subject=$("subject").value.trim();
- let exam=$("exam").value.trim();
- let date=$("paperDate").value.trim();
-
  let header=`
- <div class="paper-header">
-  <h2>${esc($("school").value)}</h2>
-  <div class="exam-title">${esc(exam)}</div>
-  <div class="subject-title">${esc(subject)}</div>
- </div>
- <div class="paper-meta-grid">
-  <div class="meta-box">Class: ${esc($("className").value)}</div>
-  <div class="meta-box">Time: ${esc($("time").value)}</div>
-  <div class="meta-box">Total Marks: ${$("showTotal").checked?esc($("totalMarks").value):"________"}</div>
-  <div class="meta-box">Date: ${$("showDate").checked?esc(date):"________"}</div>
-  <div class="meta-box">Teacher: ${esc($("principal").value)}</div>
-  <div class="meta-box">${esc($("school").value)}</div>
- </div>
- <div class="student-row">
-  ${$("showName").checked?'<div class="student-box">Name: __________________</div>':""}
-  ${$("showRoll").checked?'<div class="student-box">Roll No: _________</div>':""}
-  ${$("showSection").checked?'<div class="student-box">Section: ________</div>':""}
-  <div class="student-box">Marks: ______</div>
- </div>`;
+  <div class="paper-header">
+   <h2>${esc($("school").value)}</h2>
+   <div class="exam-title">${esc($("exam").value)}</div>
+   <div class="subject-title">${esc($("subject").value)}</div>
+  </div>
 
- let body=sections.map((s,si)=>{
-  let onlyShort=s.questions.length>0&&
-   s.questions.every(q=>q.type==="Short Question");
+  <div class="paper-meta-grid">
+   <div class="meta-box">Class: ${esc($("className").value)}</div>
+   <div class="meta-box">Time: ${esc($("time").value)}</div>
+   <div class="meta-box">Total Marks: ${
+    $("showTotal").checked?esc($("totalMarks").value):"________"
+   }</div>
 
-  let sectionQuestions=s.questions.map((q,qi)=>{
-   let questionText=`
-    <div class="${qClass} question-text">
-     <span class="question-number">${qi+1}.</span>
-     ${esc(q.text).replace(/\n/g,"<br>")}
-     ${q.type==="True / False"?`
-      <span class="tf-options">
-       <span class="tf-option"><span class="tf-box"></span> True</span>
-       <span class="tf-option"><span class="tf-box"></span> False</span>
-      </span>`:""}
-     ${$("showQuestionMarks").checked&&q.marks!==""?
-      `<span class="question-marks"> (${esc(q.marks)})</span>`:""}
-    </div>`;
+   <div class="meta-box">Date: ${
+    $("showDate").checked?esc($("paperDate").value):"________"
+   }</div>
+   <div class="meta-box">Teacher: ${esc($("principal").value)}</div>
+   <div class="meta-box">${esc($("school").value)}</div>
+  </div>
 
-   let options=q.type==="MCQ"?`
-    <div class="options ${qClass}">
-     ${q.options.map((o,i)=>
-      `<div class="option-line">${"ABCD"[i]}) ${esc(o)}</div>`
-     ).join("")}
-    </div>`:"";
+  <div class="student-row">
+   ${$("showName").checked?'<div class="student-box">Name: __________________</div>':""}
+   ${$("showRoll").checked?'<div class="student-box">Roll No: _________</div>':""}
+   ${$("showSection").checked?'<div class="student-box">Section: ________</div>':""}
+   <div class="student-box">Marks: ______</div>
+  </div>
+ `;
 
-   let blanks=q.type==="Fill in the Blanks"?`
-    <div class="${qClass}">${esc(q.text).includes("______")?"":"________________"}</div>`:"";
+ let body="";
+ let partNumber=0;
 
-   return `
-    <div class="question">
-     ${questionText}
-     ${options}
-     ${blanks}
-    </div>`;
-  }).join("");
+ TYPES.forEach(type=>{
+  let group=questions.filter(q=>q.type===type);
+  if(!group.length)return;
 
-  let headingTitle=cleanSectionTitle(s.title);
-  let heading=`Part ${toRoman(si+1)}: ${headingTitle}`;
+  partNumber++;
 
-  return `
+  let isGrid=type==="MCQ"||type==="Short Question";
+  let listClass=isGrid?"questions-grid":"questions-one-column";
+
+  let items=group.map((q,index)=>
+   renderQuestion(q,index+1,qClass)
+  ).join("");
+
+  body+=`
    <div class="paper-section">
     <div class="section-heading">
-     ${esc(heading)}
-     ${$("showSectionMarks").checked&&s.marks!==""?
-      `<span class="section-marks"> (${esc(s.marks)} Marks)</span>`:""}
+     Part ${toRoman(partNumber)}: ${esc(PART_TITLES[type])}
     </div>
-    <div class="questions-list ${onlyShort?"short-grid":""}">
-     ${sectionQuestions}
+    <div class="${listClass}">
+     ${items}
     </div>
-   </div>`;
- }).join("");
+   </div>
+  `;
+ });
 
  $("paperContent").innerHTML=header+body;
+
  $("paper").style.fontFamily=
   lang==="Urdu"?"Jameel,serif":$("englishFont").value+",Arial";
 }
 
+function toRoman(num){
+ const values=[
+  [10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]
+ ];
+ let result="";
+ values.forEach(([value,symbol])=>{
+  while(num>=value){
+   result+=symbol;
+   num-=value;
+  }
+ });
+ return result;
+}
+
 function getData(){
  return {
-  school:$("school").value,className:$("className").value,
-  subject:$("subject").value,exam:$("exam").value,
-  language:$("language").value,time:$("time").value,
-  totalMarks:$("totalMarks").value,paperDate:$("paperDate").value,
-  principal:$("principal").value,englishFont:$("englishFont").value,
-  showName:$("showName").checked,showClass:$("showClass").checked,
-  showRoll:$("showRoll").checked,showSection:$("showSection").checked,
-  showDate:$("showDate").checked,showSubject:$("showSubject").checked,
-  showSectionMarks:$("showSectionMarks").checked,
+  school:$("school").value,
+  className:$("className").value,
+  subject:$("subject").value,
+  exam:$("exam").value,
+  language:$("language").value,
+  time:$("time").value,
+  totalMarks:$("totalMarks").value,
+  paperDate:$("paperDate").value,
+  principal:$("principal").value,
+  englishFont:$("englishFont").value,
+
+  showName:$("showName").checked,
+  showRoll:$("showRoll").checked,
+  showSection:$("showSection").checked,
+  showDate:$("showDate").checked,
   showQuestionMarks:$("showQuestionMarks").checked,
   showTotal:$("showTotal").checked,
-  opacity:$("opacity").value,wmSize:$("wmSize").value,
-  logoData,sections
+
+  opacity:$("opacity").value,
+  wmSize:$("wmSize").value,
+  logoData,
+  questions
  };
 }
+
 function applyData(d){
  Object.keys(d).forEach(k=>{
-  if($(k)&&k!=="sections"&&k!=="logoData"){
+  if($(k)&&k!=="questions"&&k!=="sections"&&k!=="logoData"){
    if($(k).type==="checkbox")$(k).checked=!!d[k];
    else $(k).value=d[k];
   }
  });
+
  logoData=d.logoData||"";
- sections=d.sections||[];
- updateSectionSelect();
+
+ // New format
+ if(Array.isArray(d.questions)){
+  questions=d.questions;
+ }else{
+  // Support older saved papers that used sections
+  questions=[];
+  (d.sections||[]).forEach(s=>{
+   (s.questions||[]).forEach(q=>questions.push(q));
+  });
+ }
+
+ nextId=Math.max(0,...questions.map(q=>Number(q.id)||0))+1;
+
  renderEditors();
  renderPaper();
 }
+
 function getSaved(){
- try{return JSON.parse(localStorage.getItem("risenPapers")||"[]")}
- catch(e){return []}
+ try{
+  return JSON.parse(localStorage.getItem("risenPapers")||"[]");
+ }catch(e){
+  return [];
+ }
 }
+
 function savePaper(){
- let title=prompt("Paper Name:",$("className").value+" - "+$("subject").value);
+ let title=prompt(
+  "Paper Name:",
+  $("className").value+" - "+$("subject").value
+ );
+
  if(title===null)return;
+
  let a=getSaved();
- a.push({title,date:new Date().toLocaleString(),data:getData()});
+ a.push({
+  title,
+  date:new Date().toLocaleString(),
+  data:getData()
+ });
+
  try{
   localStorage.setItem("risenPapers",JSON.stringify(a));
   alert("Paper saved successfully!");
@@ -712,10 +770,12 @@ function savePaper(){
   alert("Storage full. Use a smaller logo or export backup.");
  }
 }
+
 function renderSaved(){
  let a=getSaved();
+
  $("savedList").innerHTML=a.map((p,i)=>`
-  <div class="section-editor">
+  <div class="question-card">
    <b>${esc(p.title)}</b>
    <p class="small">${esc(p.date)}</p>
    <button onclick="openSaved(${i})">Open</button>
@@ -723,33 +783,40 @@ function renderSaved(){
   </div>
  `).join("")||'<p class="small">No saved papers.</p>';
 }
+
 function showSaved(){
  renderSaved();
  $("savedList").scrollIntoView({behavior:"smooth"});
 }
+
 function openSaved(i){
  let p=getSaved()[i];
  if(p)applyData(p.data);
 }
+
 function deleteSaved(i){
  if(!confirm("Delete saved paper?"))return;
+
  let a=getSaved();
  a.splice(i,1);
  localStorage.setItem("risenPapers",JSON.stringify(a));
  renderSaved();
 }
+
 function clearPaper(){
- if(!confirm("Clear all sections and questions?"))return;
- sections=[];
- updateSectionSelect();
+ if(!confirm("Clear all questions?"))return;
+
+ questions=[];
  renderEditors();
  renderPaper();
 }
+
 function removeLogo(){
  logoData="";
  $("logoInput").value="";
  renderPaper();
 }
+
 function downloadBlob(blob,name){
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
@@ -758,30 +825,42 @@ function downloadBlob(blob,name){
  a.click();
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+
 async function downloadPNG(){
  if(!window.html2canvas){
   alert("PNG library unavailable. Check internet.");
   return;
  }
+
  $("status").textContent="Preparing PNG...";
+
  try{
   await document.fonts.ready;
+
   let canvas=await html2canvas($("paper"),{
-   scale:2,backgroundColor:"#ffffff",useCORS:true
+   scale:2,
+   backgroundColor:"#ffffff",
+   useCORS:true
   });
+
   canvas.toBlob(blob=>{
    if(!blob)return alert("PNG could not be created.");
+
    downloadBlob(blob,"Risen-Paper.png");
    $("status").textContent="PNG downloaded successfully.";
   },"image/png");
+
  }catch(e){
   $("status").textContent="PNG export failed.";
   alert("Could not create PNG. Please try again.");
  }
 }
+
 function exportBackup(){
  downloadBlob(
-  new Blob([JSON.stringify(getSaved(),null,2)],{type:"application/json"}),
+  new Blob([JSON.stringify(getSaved(),null,2)],{
+   type:"application/json"
+  }),
   "Risen-Papers-Backup.json"
  );
 }
@@ -789,51 +868,62 @@ function exportBackup(){
 $("importFile").addEventListener("change",async e=>{
  let f=e.target.files[0];
  if(!f)return;
+
  try{
   let d=JSON.parse(await f.text());
   if(!Array.isArray(d))throw Error();
+
   localStorage.setItem("risenPapers",JSON.stringify(d));
   renderSaved();
   alert("Backup imported.");
+
  }catch(err){
   alert("Invalid backup file.");
  }
+
  e.target.value="";
 });
 
 $("logoInput").addEventListener("change",e=>{
  let f=e.target.files[0];
  if(!f)return;
- if(!f.type.startsWith("image/"))return alert("Select an image.");
- if(f.size>2*1024*1024)return alert("Logo must be under 2 MB.");
+
+ if(!f.type.startsWith("image/"))
+  return alert("Select an image.");
+
+ if(f.size>2*1024*1024)
+  return alert("Logo must be under 2 MB.");
+
  let r=new FileReader();
+
  r.onload=()=>{
   logoData=r.result;
   renderPaper();
  };
+
  r.readAsDataURL(f);
 });
 
 [
  "school","className","subject","exam","language","time","totalMarks",
- "paperDate","principal","englishFont","showName","showClass","showRoll",
- "showSection","showDate","showSubject","showSectionMarks",
- "showQuestionMarks","showTotal","opacity","wmSize"
+ "paperDate","principal","englishFont","showName","showRoll",
+ "showSection","showDate","showQuestionMarks","showTotal","opacity","wmSize"
 ].forEach(id=>{
  $(id).addEventListener("input",()=>{
   renderPaper();
   applyEditorFont();
  });
+
  $(id).addEventListener("change",()=>{
   renderPaper();
   applyEditorFont();
  });
 });
 
-updateSectionSelect();
 renderEditors();
 renderPaper();
 renderSaved();
 </script>
+
 </body>
 </html>
