@@ -10,107 +10,204 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
+/* JAMEEL NOORI NASTALEEQ FONT */
 @font-face{
- font-family:Jameel;
- src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff');
+  font-family:'Jameel';
+  src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
 }
+
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#eef2f0;color:#222;
+ margin:0;
+ background:#eef2f0;
+ color:#222;
  font-family:Arial,sans-serif;
 }
+
 header{
- background:#176b55;color:white;text-align:center;
- padding:15px;font-size:22px;font-weight:bold;
+ background:#176b55;
+ color:white;
+ text-align:center;
+ padding:15px;
+ font-size:22px;
+ font-weight:bold;
 }
+
 .container{max-width:1100px;margin:auto;padding:12px}
+
 .panel{
- background:white;padding:14px;border-radius:10px;
- margin-bottom:14px;box-shadow:0 2px 8px #0001;
+ background:white;
+ padding:14px;
+ border-radius:10px;
+ margin-bottom:14px;
+ box-shadow:0 2px 8px #0001;
 }
+
 h3{color:#176b55;margin:5px 0 12px}
+
 input,select,textarea,button{
- font:inherit;border:1px solid #bbb;border-radius:6px;
- padding:9px;width:100%;background:white;
+ font:inherit;
+ border:1px solid #bbb;
+ border-radius:6px;
+ padding:9px;
+ width:100%;
+ background:white;
 }
+
 textarea{min-height:55px;resize:vertical}
-label{font-size:13px;font-weight:bold;display:block;margin:5px 0}
+
+label{
+ font-size:13px;
+ font-weight:bold;
+ display:block;
+ margin:5px 0;
+}
+
 .grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:9px;
 }
+
 button{
- background:#176b55;color:white;border:0;
- cursor:pointer;font-weight:bold;
+ background:#176b55;
+ color:white;
+ border:0;
+ cursor:pointer;
+ font-weight:bold;
 }
+
 button:active{opacity:.8}
+
 .btns{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:7px;margin-top:10px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;
+ margin-top:10px;
 }
+
 .type-buttons{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
  gap:7px;
 }
+
 .type-buttons button{font-size:13px;padding:11px 5px}
+
 .question-card{
- border:1px solid #ddd;border-radius:8px;
- padding:10px;margin:9px 0;background:#fafafa;
+ border:1px solid #ddd;
+ border-radius:8px;
+ padding:10px;
+ margin:9px 0;
+ background:#fafafa;
 }
+
 .card-top{
- display:flex;justify-content:space-between;
- align-items:center;gap:6px;margin-bottom:7px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:6px;
+ margin-bottom:7px;
 }
+
 .card-top strong{color:#176b55;font-size:14px}
+
 .small-buttons{display:flex;gap:4px}
-.small-buttons button{width:auto;padding:5px 9px;font-size:12px}
-.delete{background:#b83232}
-.options-editor{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:6px;margin-top:7px;
+
+.small-buttons button{
+ width:auto;
+ padding:5px 9px;
+ font-size:12px;
 }
+
+.delete{background:#b83232}
+
+.options-editor{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:6px;
+ margin-top:7px;
+}
+
 .hidden{display:none!important}
 
 /* A4 PAPER */
 #paper{
- width:210mm;min-height:297mm;background:white;
- margin:15px auto;padding:12mm;
- position:relative;color:#000;overflow:hidden;
+ width:210mm;
+ min-height:297mm;
+ background:white;
+ margin:15px auto;
+ padding:12mm;
+ position:relative;
+ color:#000;
+ overflow:hidden;
  box-shadow:0 2px 10px #0002;
  font-family:Arial,sans-serif;
 }
+
 .paper-content{position:relative;z-index:1}
 
 /* WATERMARK */
 .watermark{
- position:absolute;left:50%;top:50%;
+ position:absolute;
+ left:50%;
+ top:50%;
  transform:translate(-50%,-50%);
- width:65%;height:auto;opacity:.09;
- z-index:0;pointer-events:none;
+ width:65%;
+ height:auto;
+ opacity:.09;
+ z-index:0;
+ pointer-events:none;
 }
 
-/* PAPER HEADER */
+/* HEADER - ALWAYS ENGLISH */
 .paper-header{
  text-align:center;
  border-bottom:2px solid #111;
  padding-bottom:8px;
+ font-family:Arial,sans-serif!important;
+ direction:ltr!important;
 }
+
 .paper-school{
- text-align:center;font-size:25px;font-weight:bold;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
  margin:0 0 3px;
+ font-family:Arial,sans-serif!important;
+ direction:ltr!important;
 }
+
 .paper-exam{
- text-align:center;font-size:19px;font-weight:bold;
+ text-align:center;
+ font-size:19px;
+ font-weight:bold;
  margin:2px 0;
+ font-family:Arial,sans-serif!important;
+ direction:ltr!important;
 }
+
 .paper-subject{
- text-align:center;font-size:16px;font-weight:bold;
+ text-align:center;
+ font-size:16px;
+ font-weight:bold;
  margin:3px 0 7px;
+ font-family:Arial,sans-serif!important;
+ direction:ltr!important;
 }
+
 .paper-logo{
- display:block;max-width:75px;max-height:60px;
- object-fit:contain;margin:0 auto 5px;
+ display:block;
+ max-width:75px;
+ max-height:60px;
+ object-fit:contain;
+ margin:0 auto 5px;
 }
+
 .paper-meta{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
@@ -118,47 +215,79 @@ button:active{opacity:.8}
  margin:10px 0 5px;
  font-size:13px;
  text-align:left;
+ direction:ltr;
+ font-family:Arial,sans-serif!important;
 }
+
 .meta-item{
  border-bottom:1px dotted #777;
  padding:3px 1px;
  min-width:0;
+ font-family:Arial,sans-serif!important;
 }
 
-/* STUDENT DETAILS */
+/* STUDENT DETAILS - ALWAYS ENGLISH */
 .student-details{
  display:grid;
  grid-template-columns:2fr 1.2fr 1fr 1.2fr;
  gap:7px;
  margin:12px 0 15px;
  font-size:12px;
+ direction:ltr;
+ font-family:Arial,sans-serif!important;
 }
+
 .student-details div{
  border:1px solid #222;
  padding:7px 4px;
  min-height:31px;
+ font-family:Arial,sans-serif!important;
+}
+
+/* QUESTION AREA */
+#paperQuestions{
+ font-family:Arial,sans-serif;
+}
+
+.paper-question{
+ font-size:14px;
+ line-height:1.5;
+}
+
+/* URDU FONT - ONLY QUESTION AREA */
+#paperQuestions.rtl,
+#paperQuestions.rtl *{
+ font-family:'Jameel',serif!important;
+ direction:rtl;
+}
+
+#paperQuestions.rtl{
+ text-align:right;
 }
 
 /* PART AND SECTION HEADINGS */
 .part-title{
- text-align:center;font-weight:bold;
+ text-align:center;
+ font-weight:bold;
  border-bottom:1px solid #222;
- padding:5px;margin:13px 0 7px;
-}
-.section-title{
- font-weight:bold;margin:10px 0 5px;
- border-bottom:1px solid #aaa;padding-bottom:3px;
-}
-.paper-question{
- font-size:14px;line-height:1.35;
+ padding:5px;
+ margin:13px 0 7px;
 }
 
-/* MCQ: TWO QUESTIONS SIDE BY SIDE */
+.section-title{
+ font-weight:bold;
+ margin:10px 0 5px;
+ border-bottom:1px solid #aaa;
+ padding-bottom:3px;
+}
+
+/* MCQ */
 .mcq-section{
  display:block;
  font-size:0;
  line-height:normal;
 }
+
 .mcq-item{
  display:inline-block;
  vertical-align:top;
@@ -166,26 +295,29 @@ button:active{opacity:.8}
  margin:3px 1% 7px 0;
  padding:0;
  font-size:14px;
- line-height:1.3;
+ line-height:1.5;
  break-inside:avoid;
  page-break-inside:avoid;
 }
+
 .mcq-text{
  display:block;
  margin:0;
  padding:0;
- line-height:1.3;
+ line-height:1.5;
  overflow-wrap:break-word;
 }
+
 .mcq-options{
  display:flex;
  flex-wrap:wrap;
  gap:2px 9px;
  margin:3px 0 0 17px;
  padding:0;
- line-height:1.3;
+ line-height:1.5;
  font-size:12px;
 }
+
 .mcq-option{
  display:inline-block;
  white-space:normal;
@@ -194,9 +326,10 @@ button:active{opacity:.8}
 /* SHORT, LONG AND GRAMMAR */
 .inline-section{
  display:block;
- line-height:1.65;
+ line-height:1.8;
  margin:2px 0 5px;
 }
+
 .inline-item{
  display:inline;
  margin:0 10px 0 0;
@@ -209,14 +342,16 @@ button:active{opacity:.8}
  align-items:baseline;
  gap:7px;
  margin:4px 0;
- line-height:1.4;
+ line-height:1.5;
  break-inside:avoid;
 }
+
 .tf-statement{
  flex:0 1 auto;
  min-width:0;
  overflow-wrap:break-word;
 }
+
 .tf-options{
  display:inline-flex;
  align-items:center;
@@ -224,32 +359,37 @@ button:active{opacity:.8}
  white-space:nowrap;
  flex:0 0 auto;
 }
+
 .tf-choice{
  display:inline-flex;
  align-items:center;
  gap:3px;
  white-space:nowrap;
 }
+
 .tf-box{
  display:inline-block;
- width:12px;height:12px;
+ width:12px;
+ height:12px;
  border:1px solid #111;
  vertical-align:middle;
  flex-shrink:0;
 }
 
 /* FILL IN THE BLANKS */
-.fill-section{line-height:1.7}
+.fill-section{line-height:1.8}
 .fill-item{display:inline;margin:0 12px 0 0}
 
 /* MATCHING */
 .match-item{
  margin:4px 0;
- line-height:1.4;
+ line-height:1.5;
 }
+
 .match-box{
  display:inline-block;
- width:55px;height:17px;
+ width:55px;
+ height:17px;
  border:1px solid #222;
  vertical-align:middle;
  margin-left:5px;
@@ -258,10 +398,10 @@ button:active{opacity:.8}
 /* TRANSLATION */
 .translation-item{
  margin:4px 0;
- line-height:1.45;
+ line-height:1.6;
 }
 
-/* FOOTER */
+/* FOOTER - ALWAYS ENGLISH */
 .paper-footer{
  display:grid;
  grid-template-columns:1fr 1fr 1fr;
@@ -272,26 +412,44 @@ button:active{opacity:.8}
  padding-top:8px;
  font-size:11px;
  text-align:center;
+ direction:ltr;
+ font-family:Arial,sans-serif!important;
 }
+
 .footer-cell{
  min-height:35px;
+ font-family:Arial,sans-serif!important;
 }
+
 .footer-line{
  border-top:1px solid #222;
  margin:0 auto 5px;
  width:85%;
  padding-top:4px;
+ font-family:Arial,sans-serif!important;
+ direction:ltr!important;
 }
-.rtl{direction:rtl;text-align:right;font-family:Jameel,serif}
-.ltr{direction:ltr;text-align:left}
+
+/* ENGLISH DIRECTION */
+.ltr{
+ direction:ltr;
+ text-align:left;
+}
+
 .center{text-align:center}
 
 @media(max-width:600px){
- .grid,.btns,.type-buttons{grid-template-columns:1fr 1fr}
- #paper{
-  width:100%;min-height:0;
-  margin:10px auto;padding:7mm;
+ .grid,.btns,.type-buttons{
+  grid-template-columns:1fr 1fr;
  }
+
+ #paper{
+  width:100%;
+  min-height:0;
+  margin:10px auto;
+  padding:7mm;
+ }
+
  .paper-school{font-size:19px}
  .paper-exam{font-size:16px}
  .paper-subject{font-size:14px}
@@ -306,15 +464,23 @@ button:active{opacity:.8}
 
 @media print{
  @page{size:A4;margin:0}
+
  body{background:white}
- header,.container,.no-print{display:none!important}
+
+ header,.container,.no-print{
+  display:none!important;
+ }
+
  #paper{
-  width:210mm;min-height:297mm;
-  margin:0;padding:12mm;
+  width:210mm;
+  min-height:297mm;
+  margin:0;
+  padding:12mm;
   box-shadow:none;
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
  }
+
  .watermark{
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
@@ -331,15 +497,48 @@ button:active{opacity:.8}
 
 <div class="panel">
 <h3>Paper Information</h3>
+
 <div class="grid">
- <div><label>School Name</label><input id="school" value="The Risen High School"></div>
- <div><label>Class</label><input id="className" placeholder="مثلاً Class 9"></div>
- <div><label>Subject</label><input id="subject" placeholder="Subject"></div>
- <div><label>Exam</label><input id="exam" value="Annual Exams 2026-27"></div>
- <div><label>Time</label><input id="time" placeholder="2 Hours"></div>
- <div><label>Total Marks</label><input id="totalMarks" type="number" placeholder="50"></div>
- <div><label>Date</label><input id="date" type="date"></div>
- <div><label>Teacher Name</label><input id="teacher" placeholder="Teacher Name"></div>
+ <div>
+  <label>School Name</label>
+  <input id="school" value="The Risen High School">
+ </div>
+
+ <div>
+  <label>Class</label>
+  <input id="className" placeholder="مثلاً Class 9">
+ </div>
+
+ <div>
+  <label>Subject</label>
+  <input id="subject" placeholder="Subject">
+ </div>
+
+ <div>
+  <label>Exam</label>
+  <input id="exam" value="Annual Exams 2026-27">
+ </div>
+
+ <div>
+  <label>Time</label>
+  <input id="time" placeholder="2 Hours">
+ </div>
+
+ <div>
+  <label>Total Marks</label>
+  <input id="totalMarks" type="number" placeholder="50">
+ </div>
+
+ <div>
+  <label>Date</label>
+  <input id="date" type="date">
+ </div>
+
+ <div>
+  <label>Teacher Name</label>
+  <input id="teacher" placeholder="Teacher Name">
+ </div>
+
  <div>
   <label>Question Language</label>
   <select id="language">
@@ -347,6 +546,7 @@ button:active{opacity:.8}
    <option value="rtl">اردو</option>
   </select>
  </div>
+
  <div>
   <label>English Font</label>
   <select id="englishFont">
@@ -361,13 +561,16 @@ button:active{opacity:.8}
 
 <div class="panel">
 <h3>Logo & Watermark</h3>
+
 <label>Upload School Logo</label>
 <input type="file" id="logoUpload" accept="image/*">
+
 <div class="grid">
  <div>
   <label>Watermark Opacity</label>
   <input id="waterOpacity" type="number" value="9" min="0" max="50">
  </div>
+
  <div>
   <label>Watermark Size (%)</label>
   <input id="waterSize" type="number" value="65" min="10" max="100">
@@ -377,6 +580,7 @@ button:active{opacity:.8}
 
 <div class="panel">
 <h3>Add Questions</h3>
+
 <div class="type-buttons">
  <button onclick="addQuestion('mcq')">+ MCQ</button>
  <button onclick="addQuestion('short')">+ Short Question</button>
@@ -387,16 +591,19 @@ button:active{opacity:.8}
  <button onclick="addQuestion('translation')">+ Translation</button>
  <button onclick="addQuestion('grammar')">+ Grammar / Definitions</button>
 </div>
+
 <div id="editor"></div>
 </div>
 
 <div class="panel">
 <h3>Paper Settings</h3>
+
 <div class="grid">
  <div>
   <label>Part Marks</label>
   <input id="partMarks" type="number" value="20">
  </div>
+
  <div>
   <label>Question Marks</label>
   <input id="questionMarks" type="number" value="1">
@@ -405,7 +612,7 @@ button:active{opacity:.8}
 
 <div class="btns">
  <button onclick="updatePaper()">Update Paper</button>
- <button onclick="window.print()">Print / Save PDF</button>
+ <button onclick="printPaper()">Print / Save PDF</button>
  <button onclick="downloadPNG()">Download PNG</button>
  <button onclick="savePaper()">Save Paper</button>
  <button onclick="loadPaper()">Load Saved Paper</button>
@@ -415,15 +622,18 @@ button:active{opacity:.8}
 
 <div class="panel no-print">
 <h3>Paper Preview</h3>
-<p style="font-size:12px">نیچے آپ کا تیار کردہ پیپر نظر آئے گا۔ پرنٹ کے لیے Print / Save PDF دبائیں۔</p>
+<p style="font-size:12px">
+نیچے آپ کا تیار کردہ پیپر نظر آئے گا۔ پرنٹ کے لیے Print / Save PDF دبائیں۔
+</p>
 </div>
 
 </div>
 
 <div id="paper">
+
 <div class="paper-content" id="paperContent">
 
-<!-- HEADER -->
+<!-- HEADER: ALWAYS ENGLISH -->
 <div class="paper-header">
 
  <img id="paperLogo" class="paper-logo hidden">
@@ -438,7 +648,7 @@ button:active{opacity:.8}
 
 </div>
 
-<!-- STUDENT INFORMATION -->
+<!-- STUDENT INFORMATION: ALWAYS ENGLISH -->
 <div class="student-details">
  <div>Name: __________________</div>
  <div>Roll No: __________</div>
@@ -449,22 +659,27 @@ button:active{opacity:.8}
 <!-- QUESTIONS -->
 <div id="paperQuestions"></div>
 
-<!-- FOOTER -->
+<!-- FOOTER: ALWAYS ENGLISH -->
 <div class="paper-footer">
+
  <div class="footer-cell">
   <div class="footer-line">The Risen High School</div>
  </div>
+
  <div class="footer-cell">
   <div class="footer-line">Teacher</div>
  </div>
+
  <div class="footer-cell">
   <div class="footer-line">Signature</div>
  </div>
+
 </div>
 
 </div>
 
 <img id="watermark" class="watermark hidden">
+
 </div>
 
 <script>
@@ -481,6 +696,17 @@ const types={
  matching:"Matching",
  translation:"Translation",
  grammar:"Grammar / Definitions"
+};
+
+const urduTypes={
+ mcq:"معروضی سوالات",
+ short:"مختصر سوالات",
+ long:"تفصیلی سوالات",
+ tf:"درست یا غلط",
+ fill:"خالی جگہ پُر کریں",
+ matching:"درست جوڑ ملائیں",
+ translation:"ترجمہ",
+ grammar:"قواعد اور تعریفیں"
 };
 
 const order=[
@@ -502,6 +728,7 @@ function addQuestion(type){
   options:["","","",""],
   marks:1
  };
+
  questions.push(q);
  renderEditor();
  updatePaper();
@@ -528,6 +755,7 @@ function renderEditor(){
   card.innerHTML=`
    <div class="card-top">
     <strong>${types[q.type]} #${index+1}</strong>
+
     <div class="small-buttons">
      <button onclick="moveQuestion(${index},-1)">↑</button>
      <button onclick="moveQuestion(${index},1)">↓</button>
@@ -536,7 +764,9 @@ function renderEditor(){
    </div>
 
    <label>Question</label>
-   <textarea oninput="changeText(${q.id},this.value)"
+
+   <textarea
+    oninput="changeText(${q.id},this.value)"
     placeholder="یہاں سوال لکھیں...">${escapeHTML(q.text)}</textarea>
 
    ${q.type==="mcq"?`
@@ -544,7 +774,8 @@ function renderEditor(){
      ${["A","B","C","D"].map((letter,i)=>`
       <div>
        <label>Option ${letter}</label>
-       <input value="${escapeHTML(q.options[i])}"
+       <input
+        value="${escapeHTML(q.options[i])}"
         oninput="changeOption(${q.id},${i},this.value)"
         placeholder="Option ${letter}">
       </div>
@@ -589,6 +820,7 @@ function deleteQuestion(id){
 
 function moveQuestion(index,direction){
  const target=index+direction;
+
  if(target<0||target>=questions.length)return;
 
  [questions[index],questions[target]]=
@@ -606,23 +838,37 @@ function getQuestionClass(){
  return getValue("language")==="rtl"?"rtl":"ltr";
 }
 
+function roman(n){
+ return ["I","II","III","IV","V","VI","VII","VIII"][n-1]||String(n);
+}
+
 function updatePaper(){
 
  const school=getValue("school")||"The Risen High School";
  const exam=getValue("exam")||"Question Paper";
  const subject=getValue("subject")||"";
 
+ const language=getValue("language");
+ const isUrdu=language==="rtl";
+ const lang=getQuestionClass();
+
+ /* HEADER ALWAYS ENGLISH */
  document.getElementById("pSchool").textContent=school;
  document.getElementById("pExam").textContent=exam;
  document.getElementById("pSubject").textContent=subject;
 
  const englishFont=getValue("englishFont");
- document.getElementById("paper").style.fontFamily=englishFont;
- document.getElementById("pSchool").style.fontFamily=englishFont;
- document.getElementById("pExam").style.fontFamily=englishFont;
- document.getElementById("pSubject").style.fontFamily=englishFont;
 
- /* PAPER INFORMATION: THREE COLUMNS */
+ document.getElementById("paper").style.fontFamily=englishFont;
+
+ document.querySelector(".paper-header").style.fontFamily="Arial,sans-serif";
+ document.querySelector(".paper-footer").style.fontFamily="Arial,sans-serif";
+
+ document.getElementById("pSchool").style.fontFamily="Arial,sans-serif";
+ document.getElementById("pExam").style.fontFamily="Arial,sans-serif";
+ document.getElementById("pSubject").style.fontFamily="Arial,sans-serif";
+
+ /* PAPER INFORMATION: ALWAYS ENGLISH */
  const meta=[
   ["Class",getValue("className")],
   ["Time",getValue("time")],
@@ -642,6 +888,7 @@ function updatePaper(){
 
  /* LOGO */
  const paperLogo=document.getElementById("paperLogo");
+
  if(logoData){
   paperLogo.src=logoData;
   paperLogo.classList.remove("hidden");
@@ -651,7 +898,10 @@ function updatePaper(){
 
  /* QUESTIONS */
  const output=document.getElementById("paperQuestions");
+
  output.innerHTML="";
+ output.className=lang;
+ output.setAttribute("dir",isUrdu?"rtl":"ltr");
 
  let partNumber=0;
 
@@ -665,14 +915,20 @@ function updatePaper(){
 
   partNumber++;
 
+  const partHeading=isUrdu
+   ?"حصہ "+roman(partNumber)
+   :"Part "+roman(partNumber);
+
+  const sectionHeading=isUrdu
+   ?urduTypes[type]
+   :types[type];
+
   output.innerHTML+=`
-   <div class="part-title">Part ${roman(partNumber)}</div>
-   <div class="section-title">${escapeHTML(types[type])}</div>
+   <div class="part-title">${partHeading}</div>
+   <div class="section-title">${sectionHeading}</div>
   `;
 
-  const lang=getQuestionClass();
-
-  /* MCQ: TWO QUESTIONS IN ONE ROW */
+  /* MCQ */
   if(type==="mcq"){
 
    let mcqHTML=`<div class="mcq-section ${lang}">`;
@@ -692,6 +948,7 @@ function updatePaper(){
       <div class="mcq-text">
        <b>${i+1}.</b> ${escapeHTML(q.text)}
       </div>
+
       <div class="mcq-options">${options}</div>
      </div>
     `;
@@ -707,17 +964,23 @@ function updatePaper(){
    group.forEach((q,i)=>{
     output.innerHTML+=`
      <div class="tf-item paper-question ${lang}">
+
       <span class="tf-statement">
        <b>${i+1}.</b> ${escapeHTML(q.text)}
       </span>
 
       <span class="tf-options">
+
        <span class="tf-choice">
-        <span class="tf-box"></span> True
+        <span class="tf-box"></span>
+        ${isUrdu?"درست":"True"}
        </span>
+
        <span class="tf-choice">
-        <span class="tf-box"></span> False
+        <span class="tf-box"></span>
+        ${isUrdu?"غلط":"False"}
        </span>
+
       </span>
      </div>
     `;
@@ -797,20 +1060,21 @@ function updatePaper(){
  if(logoData){
   watermark.src=logoData;
   watermark.classList.remove("hidden");
+
   watermark.style.opacity=
    Math.max(0,Math.min(50,Number(getValue("waterOpacity"))))/100;
+
   watermark.style.width=
    Math.max(10,Math.min(100,Number(getValue("waterSize"))))+"%";
+
  }else{
   watermark.classList.add("hidden");
  }
 }
 
-function roman(n){
- return ["I","II","III","IV","V","VI","VII","VIII"][n-1]||String(n);
-}
-
+/* LOGO UPLOAD */
 document.getElementById("logoUpload").addEventListener("change",function(e){
+
  const file=e.target.files[0];
  if(!file)return;
 
@@ -824,13 +1088,16 @@ document.getElementById("logoUpload").addEventListener("change",function(e){
  reader.readAsDataURL(file);
 });
 
+/* UPDATE WHEN SETTINGS CHANGE */
 fieldIds.forEach(id=>{
  const el=document.getElementById(id);
  el.addEventListener("input",updatePaper);
  el.addEventListener("change",updatePaper);
 });
 
+/* SAVE PAPER */
 function savePaper(){
+
  const data={
   questions,
   nextId,
@@ -843,10 +1110,13 @@ function savePaper(){
  });
 
  localStorage.setItem("risenPapers",JSON.stringify(data));
+
  alert("Paper saved successfully!");
 }
 
+/* LOAD PAPER */
 function loadPaper(){
+
  const raw=localStorage.getItem("risenPapers");
 
  if(!raw){
@@ -855,6 +1125,7 @@ function loadPaper(){
  }
 
  try{
+
   const data=JSON.parse(raw);
 
   questions=data.questions||[];
@@ -871,12 +1142,15 @@ function loadPaper(){
   updatePaper();
 
   alert("Paper loaded!");
+
  }catch(e){
   alert("Saved paper could not be loaded.");
  }
 }
 
+/* CLEAR */
 function clearAll(){
+
  if(!confirm("کیا آپ تمام سوالات ختم کرنا چاہتے ہیں؟"))return;
 
  questions=[];
@@ -886,10 +1160,31 @@ function clearAll(){
  updatePaper();
 }
 
+/* WAIT FOR FONT BEFORE PRINT */
+async function printPaper(){
+
+ try{
+  if(document.fonts){
+   await document.fonts.load('16px "Jameel"');
+   await document.fonts.ready;
+  }
+ }catch(e){}
+
+ window.print();
+}
+
+/* DOWNLOAD PNG */
 async function downloadPNG(){
+
  const paper=document.getElementById("paper");
 
  try{
+
+  if(document.fonts){
+   await document.fonts.load('16px "Jameel"');
+   await document.fonts.ready;
+  }
+
   const canvas=await html2canvas(paper,{
    scale:2,
    useCORS:true,
@@ -897,15 +1192,19 @@ async function downloadPNG(){
   });
 
   const link=document.createElement("a");
+
   link.download="Risen-Paper.png";
   link.href=canvas.toDataURL("image/png");
   link.click();
 
  }catch(e){
+
   alert("PNG بنانے میں مسئلہ آیا۔ دوبارہ کوشش کریں۔");
+
  }
 }
 
+/* START */
 renderEditor();
 updatePaper();
 </script>
