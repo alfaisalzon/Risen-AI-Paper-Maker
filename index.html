@@ -38,19 +38,19 @@ textarea{min-height:65px;resize:vertical}
 .checks label{display:flex;align-items:center;gap:5px;font-weight:normal}
 .checks input{width:auto}
 .small{font-size:12px;color:#6a7770}
-.question-card{background:#f4f7f5;border-radius:8px;padding:10px;margin:8px 0;border:1px solid #e0e8e3}
-.question-card textarea{margin:4px 0}
+.question-card{background:#f4f7f5;border-radius:8px;padding:11px;margin:10px 0;border:1px solid #e0e8e3}
+.question-card textarea{margin:5px 0}
 .type-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .type-buttons button{min-height:43px}
 .type-badge{background:#dceee5;color:#176b55;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:bold}
 #status{font-size:13px;color:var(--green);margin:8px 0}
+.preview-panel{position:sticky;top:8px}
 
 /* PAPER */
-.preview-panel{position:sticky;top:8px}
 .paper{
  background:white;color:#111;position:relative;width:100%;
  max-width:800px;margin:auto;min-height:1120px;
- padding:35px 30px 55px;box-shadow:0 2px 14px #0002;overflow:hidden;
+ padding:42px 30px 65px;box-shadow:0 2px 14px #0002;overflow:hidden;
 }
 .watermark{
  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
@@ -58,155 +58,102 @@ textarea{min-height:65px;resize:vertical}
  pointer-events:none;z-index:0;
 }
 .paper-content{position:relative;z-index:1}
-
-/* HEADER */
-.paper-header{
- text-align:center;padding:0 0 8px;border-bottom:2px solid #222;
-}
-.paper-header h2{
- color:#111;font-size:25px;font-weight:bold;margin:0 0 2px;line-height:1.25;
-}
-.paper-header .exam-title{font-size:22px;font-weight:bold;margin:2px 0;line-height:1.3}
-.paper-header .subject-title{font-size:19px;margin:2px 0 0;line-height:1.3}
+.paper-header{text-align:center;padding:0 0 8px;border-bottom:2px solid #222}
+.paper-header h2{color:#111;font-size:25px;font-weight:bold;margin:0 0 2px;line-height:1.25}
+.exam-title{font-size:22px;font-weight:bold;margin:2px 0;line-height:1.3}
+.subject-title{font-size:19px;margin:2px 0 0;line-height:1.3}
 
 .paper-meta-grid{
  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:5px;margin:9px 0 7px;
+ gap:6px;margin:10px 0 8px;
 }
-.meta-box{
- border:1px solid #444;min-height:30px;padding:6px 4px;
- text-align:center;font-size:13px;line-height:1.3;overflow-wrap:anywhere;
-}
-.student-row{
- display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
- margin:8px 0 11px;border:1px solid #444;
-}
-.student-box{
- border-right:1px solid #444;padding:8px 5px;min-height:34px;font-size:12px;
-}
+.meta-box{border:1px solid #444;min-height:30px;padding:6px 4px;text-align:center;font-size:13px;line-height:1.3}
+.student-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;margin:9px 0 13px;border:1px solid #444}
+.student-box{border-right:1px solid #444;padding:9px 6px;min-height:35px;font-size:12px}
 .student-box:last-child{border-right:0}
 
-/* AUTOMATIC PARTS */
-.paper-section{margin:9px 0 11px}
+/* PART HEADINGS */
+.paper-section{margin:8px 0 10px}
 .section-heading{
- text-align:left;font-weight:bold;font-size:19px;
- padding:0 0 3px;margin:0 0 4px;
+ text-align:left;font-weight:bold;font-size:18px;
+ padding:0 0 2px;margin:0 0 3px;
  border-bottom:1px solid #555;line-height:1.3;
 }
 .section-marks{font-size:13px;font-weight:normal}
 
-/* COMPACT QUESTION FLOW */
-.questions-list{
- display:flex;flex-wrap:wrap;align-items:flex-start;
- column-gap:12px;row-gap:3px;
-}
+/* COMPACT QUESTIONS */
+.questions-list{display:block}
 .question{
- display:inline-block;vertical-align:top;
- margin:0;padding:0;
- line-height:1.4;font-size:14px;
- min-width:0;break-inside:avoid;
+ margin:0;padding:0;font-size:14px;line-height:1.35;
+ break-inside:avoid;min-width:0;
 }
-
-/* Short questions: two compact columns */
-.questions-list.short-grid .question{
- width:calc(50% - 6px);
-}
-
-/* MCQs: question and options stay together */
-.questions-list.mcq-grid .question{
- width:calc(50% - 6px);
-}
-
-/* Long questions take full width */
-.questions-list.long-grid .question,
-.questions-list.full-grid .question{
- width:100%;
-}
-
 .question-text{
- display:block;white-space:pre-wrap;
- margin:0;padding:0;line-height:1.4;
- overflow-wrap:anywhere;
+ white-space:pre-wrap;margin:0;padding:0;
+ line-height:1.35;overflow-wrap:anywhere;
 }
-.question-number{
- display:inline;
- font-weight:bold;
- margin-right:5px;
-}
+.question-number{font-weight:bold;display:inline}
 .question-marks{font-weight:bold;white-space:nowrap;font-size:12px}
 
-/* MCQ options immediately below question */
+/* SHORT QUESTIONS: INLINE FLOW */
+.short-flow{
+ display:flex;flex-wrap:wrap;align-items:baseline;
+ column-gap:12px;row-gap:0;
+}
+.short-flow .question{
+ display:inline;flex:0 1 auto;
+ margin:0;padding:0;
+}
+.short-flow .question-text{display:inline}
+.short-flow .question-number{margin-right:2px}
+
+/* MCQ OPTIONS DIRECTLY UNDER QUESTION */
+.mcq-question{margin:0 0 3px}
+.mcq-question .question-text{margin:0;padding:0}
 .options{
  display:flex;flex-wrap:wrap;
- align-items:flex-start;
- gap:1px 12px;
- margin:1px 0 2px 20px;
+ align-items:baseline;
+ gap:0 12px;
+ margin:0 0 1px 22px;
  padding:0;
+ line-height:1.25;
 }
 .option-line{
  display:inline-block;
- padding:0;
- margin:0;
- line-height:1.35;
- font-size:13px;
+ margin:0;padding:0;
+ line-height:1.25;
  white-space:normal;
 }
 
-/* TRUE / FALSE */
-.tf-options{
- display:inline-flex;align-items:center;
- gap:8px;margin-inline-start:7px;
- white-space:nowrap;direction:ltr;vertical-align:middle;
-}
-.tf-option{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;font-size:12px}
-.tf-box{display:inline-block;width:13px;height:13px;border:1.3px solid #111;flex-shrink:0}
-
-/* Other question types */
-.answer-placeholder{margin:1px 0 2px;line-height:1.35}
-.paper-footer{
- position:absolute;bottom:12px;left:30px;right:30px;
- padding-top:5px;z-index:2;background:white;
-}
-.footer-line{
- border-top:1px solid #888;display:flex;justify-content:space-between;
- align-items:center;gap:8px;padding-top:4px;font-size:10px;
-}
-.urdu-text{
- font-family:Jameel,serif!important;direction:rtl!important;
- text-align:right!important;font-size:19px!important;line-height:1.65!important;
-}
+/* OTHER TYPES */
+.answer-space{height:18px;margin:1px 0}
+.long-answer-space{height:55px;margin:2px 0}
+.tf-options{display:inline-flex;align-items:center;gap:8px;margin-left:7px;white-space:nowrap;direction:ltr}
+.tf-option{display:inline-flex;align-items:center;gap:3px;font-size:12px}
+.tf-box{display:inline-block;width:13px;height:13px;border:1px solid #111;flex-shrink:0}
+.paper-footer{position:absolute;bottom:12px;left:30px;right:30px;padding-top:5px;z-index:2;background:white}
+.footer-line{border-top:1px solid #888;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:4px;font-size:10px}
+.urdu-text{font-family:Jameel,serif!important;direction:rtl!important;text-align:right!important;font-size:19px!important;line-height:1.7!important}
 .english-text{font-family:Arial,sans-serif!important;direction:ltr!important;text-align:left!important}
 .mixed-text{direction:auto;text-align:start}
-.urdu-editor{
- font-family:Jameel,serif!important;direction:rtl!important;
- text-align:right!important;font-size:19px!important;line-height:2!important;
-}
+.urdu-editor{font-family:Jameel,serif!important;direction:rtl!important;text-align:right!important;font-size:19px!important;line-height:2!important}
 [hidden]{display:none!important}
 
 @media(max-width:850px){
  .layout{grid-template-columns:1fr}
  .preview-panel{position:static}
- .paper{padding:25px 16px 55px;min-height:900px}
+ .paper{padding:25px 16px 65px;min-height:900px}
  .student-row{grid-template-columns:2fr 1fr 1fr 1fr}
  .student-box{font-size:10px;padding:7px 3px}
- .questions-list{column-gap:9px}
- .questions-list.short-grid .question,
- .questions-list.mcq-grid .question{width:calc(50% - 5px)}
- .question{font-size:13px}
 }
 @media(max-width:420px){
  .paper-meta-grid{gap:4px}
  .meta-box{font-size:11px;padding:5px 2px}
- .questions-list{column-gap:7px;row-gap:3px}
- .questions-list.short-grid .question,
- .questions-list.mcq-grid .question{width:calc(50% - 4px)}
- .question{font-size:12px;line-height:1.4}
- .options{gap:1px 7px;margin-left:15px}
- .option-line{font-size:11px}
- .tf-options{gap:4px;margin-inline-start:3px}
- .tf-option{font-size:10px}
- .tf-box{width:11px;height:11px}
- .student-box{font-size:9px}
+ .question{font-size:12px}
+ .options{gap:0 8px;margin-left:16px}
+ .option-line{font-size:12px}
+ .short-flow{column-gap:9px}
+ .tf-options{gap:4px;margin-left:3px}
+ .tf-option{font-size:11px}
 }
 @media print{
  @page{size:A4;margin:10mm}
@@ -215,10 +162,7 @@ textarea{min-height:65px;resize:vertical}
  main{padding:0;margin:0;max-width:none}
  .layout{display:block}
  .preview-panel,.panel{position:static;padding:0;box-shadow:none}
- .paper{
-  width:100%;max-width:none;min-height:0;
-  box-shadow:none;padding:0 0 45px;overflow:visible;
- }
+ .paper{width:100%;max-width:none;min-height:0;box-shadow:none;padding:0 0 45px;overflow:visible}
  .watermark{position:fixed;left:50%;top:50%;width:45%;opacity:var(--wm-opacity,.09)}
  .paper-footer{position:fixed;bottom:0;left:0;right:0;margin:0;padding:5px 0 0;background:white}
  .paper-section{break-inside:auto}
@@ -318,13 +262,11 @@ textarea{min-height:65px;resize:vertical}
 
 <h3>English Font</h3>
 <select id="englishFont">
-<option>Arial</option><option>Times New Roman</option>
-<option>Georgia</option><option>Verdana</option>
+<option>Arial</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option>
 </select>
 
 <h3>Add Questions</h3>
-<p class="small">Neeche jis qisam ka sawal banana ho us button ko dabayen. Section select karne ki zaroorat nahi.</p>
-
+<p class="small">Neeche jis qisam ka sawal banana ho us button ko dabayein. Section select karne ki zaroorat nahi.</p>
 <div class="type-buttons">
 <button onclick="addQuestion('MCQ')">+ MCQ</button>
 <button onclick="addQuestion('Short Question')">+ Short Question</button>
@@ -376,29 +318,6 @@ textarea{min-height:65px;resize:vertical}
 
 <script>
 const $=id=>document.getElementById(id);
-
-const TYPE_ORDER=[
- "MCQ",
- "Short Question",
- "Long Question",
- "True / False",
- "Fill in the Blanks",
- "Matching",
- "Translation",
- "Grammar / Definitions"
-];
-
-const PART_NAMES={
- "MCQ":"MCQs",
- "Short Question":"Short Questions",
- "Long Question":"Long Questions",
- "True / False":"True / False",
- "Fill in the Blanks":"Fill in the Blanks",
- "Matching":"Matching",
- "Translation":"Translation",
- "Grammar / Definitions":"Grammar / Definitions"
-};
-
 let questions=[];
 let logoData="";
 let nextId=1;
@@ -408,174 +327,103 @@ function esc(v){
  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
-function goEditor(){
- $("editor").scrollIntoView({behavior:"smooth"});
-}
-
-function currentLanguage(){
- return $("language").value;
-}
-
+function goEditor(){$("editor").scrollIntoView({behavior:"smooth"});}
+function currentLanguage(){return $("language").value;}
 function questionClass(){
  return currentLanguage()==="Urdu"?"urdu-text":
  currentLanguage()==="English"?"english-text":"mixed-text";
 }
-
 function applyEditorFont(){
- let isUrdu=currentLanguage()==="Urdu";
- document.querySelectorAll(".question-input,.option-input,.answer-input").forEach(el=>{
-  el.classList.toggle("urdu-editor",isUrdu);
-  el.setAttribute("dir",isUrdu?"rtl":"ltr");
+ let urdu=currentLanguage()==="Urdu";
+ document.querySelectorAll(".question-input,.option-input").forEach(el=>{
+  el.classList.toggle("urdu-editor",urdu);
+  el.setAttribute("dir",urdu?"rtl":"ltr");
  });
 }
-
 function addQuestion(type){
  questions.push({
-  id:nextId++,
-  type,
-  text:"",
-  marks:"",
-  options:["","","",""],
-  answer:""
+  id:nextId++,type,text:"",marks:"",
+  options:["","","",""],answer:""
  });
  renderEditors();
  renderPaper();
-
  let cards=document.querySelectorAll(".question-card");
  if(cards.length)cards[cards.length-1].scrollIntoView({behavior:"smooth",block:"nearest"});
 }
-
-function updateQ(qi,key,val){
- questions[qi][key]=val;
+function updateQ(i,key,val){
+ questions[i][key]=val;
  renderPaper();
 }
-
-function updateOption(qi,oi,val){
- questions[qi].options[oi]=val;
+function updateOption(i,oi,val){
+ questions[i].options[oi]=val;
  renderPaper();
 }
-
-function deleteQuestion(qi){
- questions.splice(qi,1);
+function deleteQuestion(i){
+ questions.splice(i,1);
  renderEditors();
  renderPaper();
 }
-
-function moveQuestion(qi,dir){
- let n=qi+dir;
+function moveQuestion(i,dir){
+ let n=i+dir;
  if(n<0||n>=questions.length)return;
- [questions[qi],questions[n]]=[questions[n],questions[qi]];
+ [questions[i],questions[n]]=[questions[n],questions[i]];
  renderEditors();
  renderPaper();
 }
-
 function renderEditors(){
- $("questionsEditor").innerHTML=questions.map((q,qi)=>`
+ $("questionsEditor").innerHTML=questions.map((q,i)=>`
  <div class="question-card">
   <div class="actions">
    <span class="type-badge">${esc(q.type)}</span>
-   <button class="gray" onclick="moveQuestion(${qi},-1)">↑</button>
-   <button class="gray" onclick="moveQuestion(${qi},1)">↓</button>
-   <button class="red" onclick="deleteQuestion(${qi})">Delete</button>
+   <button class="gray" onclick="moveQuestion(${i},-1)">↑</button>
+   <button class="gray" onclick="moveQuestion(${i},1)">↓</button>
+   <button class="red" onclick="deleteQuestion(${i})">Delete</button>
   </div>
-
   <label>Question Text</label>
-  <textarea class="question-input"
-   dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
-   placeholder="Write your question here..."
-   oninput="updateQ(${qi},'text',this.value)">${esc(q.text)}</textarea>
-
-  <div class="row">
-   <div>
-    <label>Question Marks</label>
-    <input type="number" placeholder="Optional" value="${esc(q.marks)}"
-     oninput="updateQ(${qi},'marks',this.value)">
-   </div>
-   <div>
-    <label>Correct Answer (Optional)</label>
-    <input class="answer-input" value="${esc(q.answer)}"
-     placeholder="Answer key"
-     oninput="updateQ(${qi},'answer',this.value)">
-   </div>
-  </div>
-
+  <textarea class="question-input" dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
+   oninput="updateQ(${i},'text',this.value)">${esc(q.text)}</textarea>
+  <label>Question Marks</label>
+  <input type="number" placeholder="Optional" value="${esc(q.marks)}"
+   oninput="updateQ(${i},'marks',this.value)">
   ${q.type==="MCQ"?`
    <label>Four MCQ Options</label>
    <div class="row">
-    ${q.options.map((o,oi)=>`
-     <div>
-      <label>Option ${"ABCD"[oi]}</label>
-      <input class="option-input"
-       dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
-       value="${esc(o)}"
-       placeholder="Option ${"ABCD"[oi]}"
-       oninput="updateOption(${qi},${oi},this.value)">
-     </div>
-    `).join("")}
-   </div>
-  `:""}
-
-  ${q.type==="True / False"?`
-   <p class="small">Paper par True aur False ke boxes sawal ke saath nazar aayenge.</p>
-  `:""}
-
-  ${q.type==="Fill in the Blanks"?`
-   <p class="small">Question mein jahan blank chahiye wahan ______ likhein.</p>
-  `:""}
+   ${q.options.map((o,oi)=>`
+    <div><label>Option ${"ABCD"[oi]}</label>
+    <input class="option-input" dir="${currentLanguage()==="Urdu"?"rtl":"ltr"}"
+     value="${esc(o)}" placeholder="Option ${"ABCD"[oi]}"
+     oninput="updateOption(${i},${oi},this.value)"></div>
+   `).join("")}
+   </div>`:""}
+  ${q.type==="True / False"?'<p class="small">True / False ke boxes sawal ke samne nazar aayenge.</p>':""}
+  ${q.type==="Fill in the Blanks"?'<p class="small">Sawal mein ______ likhein jahan blank chahiye.</p>':""}
+  <label>Correct Answer (Optional)</label>
+  <input value="${esc(q.answer)}" placeholder="Answer key"
+   oninput="updateQ(${i},'answer',this.value)">
  </div>
  `).join("");
-
  applyEditorFont();
 }
 
-function groupQuestions(){
- let groups={};
- TYPE_ORDER.forEach(t=>groups[t]=[]);
- questions.forEach(q=>{
-  if(!groups[q.type])groups[q.type]=[];
-  groups[q.type].push(q);
- });
- return groups;
+function partTitle(type){
+ const titles={
+  "MCQ":"Multiple Choice Questions",
+  "Short Question":"Short Questions",
+  "Long Question":"Long Questions",
+  "True / False":"True / False",
+  "Fill in the Blanks":"Fill in the Blanks",
+  "Matching":"Matching",
+  "Translation":"Translation",
+  "Grammar / Definitions":"Grammar / Definitions"
+ };
+ return titles[type]||type;
 }
-
-function renderOneQuestion(q,qi,type,qClass){
- let number=qi+1;
-
- let questionText=`
-  <div class="${qClass} question-text">
-   <span class="question-number">${number}.</span>${esc(q.text).replace(/\n/g,"<br>")}
-   ${q.type==="True / False"?`
-    <span class="tf-options">
-     <span class="tf-option"><span class="tf-box"></span> True</span>
-     <span class="tf-option"><span class="tf-box"></span> False</span>
-    </span>
-   `:""}
-   ${$("showQuestionMarks").checked&&q.marks!==""?
-    `<span class="question-marks"> (${esc(q.marks)})</span>`:""}
-  </div>`;
-
- let options="";
- if(type==="MCQ"){
-  options=`
-   <div class="options ${qClass}">
-    ${q.options.map((o,i)=>`
-     <span class="option-line">(${ "ABCD"[i] }) ${esc(o)}</span>
-    `).join("")}
-   </div>`;
- }
-
- return `
-  <div class="question">
-   ${questionText}
-   ${options}
-  </div>`;
+function roman(n){
+ return ["I","II","III","IV","V","VI","VII","VIII"][n-1]||String(n);
 }
 
 function renderPaper(){
- let lang=currentLanguage();
- let qClass=questionClass();
-
+ let lang=currentLanguage(),qClass=questionClass();
  $("paper").style.setProperty("--wm-opacity",$("opacity").value);
  $("watermark").style.opacity=$("opacity").value;
  $("watermark").style.width=$("wmSize").value+"%";
@@ -586,94 +434,107 @@ function renderPaper(){
  $("footerTeacher").textContent="Teacher: "+($("principal").value||"");
 
  let header=`
-  <div class="paper-header">
-   <h2>${esc($("school").value)}</h2>
-   <div class="exam-title">${esc($("exam").value)}</div>
-   <div class="subject-title">${esc($("subject").value)}</div>
-  </div>
+ <div class="paper-header">
+  <h2>${esc($("school").value)}</h2>
+  <div class="exam-title">${esc($("exam").value)}</div>
+  <div class="subject-title">${esc($("subject").value)}</div>
+ </div>
+ <div class="paper-meta-grid">
+  <div class="meta-box">Class: ${esc($("className").value)}</div>
+  <div class="meta-box">Time: ${esc($("time").value)}</div>
+  <div class="meta-box">Total Marks: ${$("showTotal").checked?esc($("totalMarks").value):"________"}</div>
+  <div class="meta-box">Date: ${$("showDate").checked?esc($("paperDate").value):"________"}</div>
+  <div class="meta-box">Teacher: ${esc($("principal").value)}</div>
+  <div class="meta-box">${esc($("school").value)}</div>
+ </div>
+ <div class="student-row">
+  ${$("showName").checked?'<div class="student-box">Name: __________________</div>':""}
+  ${$("showRoll").checked?'<div class="student-box">Roll No: _________</div>':""}
+  ${$("showSection").checked?'<div class="student-box">Section: ________</div>':""}
+  <div class="student-box">Marks: ______</div>
+ </div>`;
 
-  <div class="paper-meta-grid">
-   <div class="meta-box">Class: ${esc($("className").value)}</div>
-   <div class="meta-box">Time: ${esc($("time").value)}</div>
-   <div class="meta-box">Total Marks: ${$("showTotal").checked?esc($("totalMarks").value):"________"}</div>
-   <div class="meta-box">Date: ${$("showDate").checked?esc($("paperDate").value):"________"}</div>
-   <div class="meta-box">Teacher: ${esc($("principal").value)}</div>
-   <div class="meta-box">${esc($("school").value)}</div>
-  </div>
+ /* Group questions automatically by type, without section selection */
+ const order=[
+  "MCQ","Short Question","Long Question","True / False",
+  "Fill in the Blanks","Matching","Translation","Grammar / Definitions"
+ ];
+ let body="";
+ let part=0;
 
-  <div class="student-row">
-   ${$("showName").checked?'<div class="student-box">Name: _____________</div>':""}
-   ${$("showRoll").checked?'<div class="student-box">Roll No: _______</div>':""}
-   ${$("showSection").checked?'<div class="student-box">Section: ______</div>':""}
-   <div class="student-box">Marks: ______</div>
-  </div>`;
+ order.forEach(type=>{
+  let group=questions.filter(q=>q.type===type);
+  if(!group.length)return;
+  part++;
 
- let groups=groupQuestions();
- let partNumber=0;
+  let items=group.map((q,i)=>{
+   let number=i+1;
+   let marks=$("showQuestionMarks").checked&&q.marks!==""?
+    `<span class="question-marks"> (${esc(q.marks)})</span>`:"";
 
- let body=TYPE_ORDER.filter(type=>groups[type]&&groups[type].length).map(type=>{
-  partNumber++;
-  let list=groups[type];
-  let gridClass="";
+   let text=`
+    <span class="question-number">${number}.</span>
+    ${esc(q.text).replace(/\n/g,"<br>")}
+    ${q.type==="True / False"?`
+     <span class="tf-options">
+      <span class="tf-option"><span class="tf-box"></span> True</span>
+      <span class="tf-option"><span class="tf-box"></span> False</span>
+     </span>`:""}
+    ${marks}`;
 
-  if(type==="Short Question")gridClass="short-grid";
-  else if(type==="MCQ")gridClass="mcq-grid";
-  else if(type==="Long Question")gridClass="long-grid";
-  else gridClass="full-grid";
+   if(type==="MCQ"){
+    return `<div class="question mcq-question">
+      <div class="${qClass} question-text">${text}</div>
+      <div class="options ${qClass}">
+       ${q.options.map((o,oi)=>`<span class="option-line">(${ "ABCD"[oi] }) ${esc(o)}</span>`).join("")}
+      </div>
+     </div>`;
+   }
 
-  let items=list.map((q,qi)=>renderOneQuestion(q,qi,type,qClass)).join("");
+   if(type==="Short Question"){
+    return `<div class="question"><span class="${qClass} question-text">${text}</span></div>`;
+   }
 
-  return `
+   let extra="";
+   if(type==="Long Question")extra='<div class="long-answer-space"></div>';
+   if(type==="Fill in the Blanks")extra='<div>____________________________</div>';
+   if(type==="Matching")extra='<div class="answer-space"></div>';
+   if(type==="Translation")extra='<div class="long-answer-space"></div>';
+   if(type==="Grammar / Definitions")extra='<div class="answer-space"></div>';
+   if(type==="True / False")extra="";
+   return `<div class="question"><div class="${qClass} question-text">${text}</div>${extra}</div>`;
+  }).join("");
+
+  let listClass=type==="Short Question"?"questions-list short-flow":"questions-list";
+  body+=`
    <div class="paper-section">
     <div class="section-heading">
-     Part ${toRoman(partNumber)}: ${esc(PART_NAMES[type])}
+     Part ${roman(part)}: ${esc(partTitle(type))}
     </div>
-    <div class="questions-list ${gridClass}">
-     ${items}
-    </div>
+    <div class="${listClass}">${items}</div>
    </div>`;
- }).join("");
+ });
 
  $("paperContent").innerHTML=header+body;
- $("paper").style.fontFamily=
-  lang==="Urdu"?"Jameel,serif":$("englishFont").value+",Arial";
-}
-
-function toRoman(num){
- const values=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
- let result="";
- values.forEach(([value,symbol])=>{
-  while(num>=value){result+=symbol;num-=value;}
- });
- return result;
+ $("paper").style.fontFamily=lang==="Urdu"?"Jameel,serif":$("englishFont").value+",Arial";
 }
 
 function getData(){
  return {
-  school:$("school").value,
-  className:$("className").value,
-  subject:$("subject").value,
-  exam:$("exam").value,
-  language:$("language").value,
-  time:$("time").value,
-  totalMarks:$("totalMarks").value,
-  paperDate:$("paperDate").value,
-  principal:$("principal").value,
-  englishFont:$("englishFont").value,
-  showName:$("showName").checked,
-  showRoll:$("showRoll").checked,
-  showSection:$("showSection").checked,
-  showDate:$("showDate").checked,
+  school:$("school").value,className:$("className").value,
+  subject:$("subject").value,exam:$("exam").value,
+  language:$("language").value,time:$("time").value,
+  totalMarks:$("totalMarks").value,paperDate:$("paperDate").value,
+  principal:$("principal").value,englishFont:$("englishFont").value,
+  showName:$("showName").checked,showRoll:$("showRoll").checked,
+  showSection:$("showSection").checked,showDate:$("showDate").checked,
   showSectionMarks:$("showSectionMarks").checked,
   showQuestionMarks:$("showQuestionMarks").checked,
   showTotal:$("showTotal").checked,
-  opacity:$("opacity").value,
-  wmSize:$("wmSize").value,
-  logoData,
-  questions
+  opacity:$("opacity").value,wmSize:$("wmSize").value,
+  logoData,questions
  };
 }
-
 function applyData(d){
  Object.keys(d).forEach(k=>{
   if($(k)&&k!=="questions"&&k!=="logoData"){
@@ -683,16 +544,13 @@ function applyData(d){
  });
  logoData=d.logoData||"";
  questions=d.questions||[];
- nextId=questions.reduce((m,q)=>Math.max(m,(q.id||0)+1),1);
  renderEditors();
  renderPaper();
 }
-
 function getSaved(){
  try{return JSON.parse(localStorage.getItem("risenPapers")||"[]")}
  catch(e){return []}
 }
-
 function savePaper(){
  let title=prompt("Paper Name:",$("className").value+" - "+$("subject").value);
  if(title===null)return;
@@ -702,53 +560,30 @@ function savePaper(){
   localStorage.setItem("risenPapers",JSON.stringify(a));
   alert("Paper saved successfully!");
   renderSaved();
- }catch(e){
-  alert("Storage full. Use a smaller logo or export backup.");
- }
+ }catch(e){alert("Storage full. Use a smaller logo or export backup.");}
 }
-
 function renderSaved(){
  let a=getSaved();
  $("savedList").innerHTML=a.map((p,i)=>`
   <div class="question-card">
-   <b>${esc(p.title)}</b>
-   <p class="small">${esc(p.date)}</p>
+   <b>${esc(p.title)}</b><p class="small">${esc(p.date)}</p>
    <button onclick="openSaved(${i})">Open</button>
    <button class="red" onclick="deleteSaved(${i})">Delete</button>
   </div>
  `).join("")||'<p class="small">No saved papers.</p>';
 }
-
-function showSaved(){
- renderSaved();
- $("savedList").scrollIntoView({behavior:"smooth"});
-}
-
-function openSaved(i){
- let p=getSaved()[i];
- if(p)applyData(p.data);
-}
-
+function showSaved(){renderSaved();$("savedList").scrollIntoView({behavior:"smooth"});}
+function openSaved(i){let p=getSaved()[i];if(p)applyData(p.data);}
 function deleteSaved(i){
  if(!confirm("Delete saved paper?"))return;
- let a=getSaved();
- a.splice(i,1);
- localStorage.setItem("risenPapers",JSON.stringify(a));
- renderSaved();
+ let a=getSaved();a.splice(i,1);
+ localStorage.setItem("risenPapers",JSON.stringify(a));renderSaved();
 }
-
 function clearPaper(){
  if(!confirm("Clear all questions?"))return;
- questions=[];
- renderEditors();
- renderPaper();
+ questions=[];renderEditors();renderPaper();
 }
-
-function removeLogo(){
- logoData="";
- $("logoInput").value="";
- renderPaper();
-}
+function removeLogo(){logoData="";$("logoInput").value="";renderPaper();}
 
 function downloadBlob(blob,name){
  let url=URL.createObjectURL(blob);
@@ -756,18 +591,12 @@ function downloadBlob(blob,name){
  a.href=url;a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
-
 async function downloadPNG(){
- if(!window.html2canvas){
-  alert("PNG library unavailable. Check internet.");
-  return;
- }
+ if(!window.html2canvas){alert("PNG library unavailable. Check internet.");return;}
  $("status").textContent="Preparing PNG...";
  try{
   await document.fonts.ready;
-  let canvas=await html2canvas($("paper"),{
-   scale:2,backgroundColor:"#ffffff",useCORS:true
-  });
+  let canvas=await html2canvas($("paper"),{scale:2,backgroundColor:"#ffffff",useCORS:true});
   canvas.toBlob(blob=>{
    if(!blob)return alert("PNG could not be created.");
    downloadBlob(blob,"Risen-Paper.png");
@@ -778,32 +607,21 @@ async function downloadPNG(){
   alert("Could not create PNG. Please try again.");
  }
 }
-
 function exportBackup(){
- downloadBlob(
-  new Blob([JSON.stringify(getSaved(),null,2)],{type:"application/json"}),
-  "Risen-Papers-Backup.json"
- );
+ downloadBlob(new Blob([JSON.stringify(getSaved(),null,2)],{type:"application/json"}),"Risen-Papers-Backup.json");
 }
-
 $("importFile").addEventListener("change",async e=>{
- let f=e.target.files[0];
- if(!f)return;
+ let f=e.target.files[0];if(!f)return;
  try{
   let d=JSON.parse(await f.text());
   if(!Array.isArray(d))throw Error();
   localStorage.setItem("risenPapers",JSON.stringify(d));
-  renderSaved();
-  alert("Backup imported.");
- }catch(err){
-  alert("Invalid backup file.");
- }
+  renderSaved();alert("Backup imported.");
+ }catch(err){alert("Invalid backup file.");}
  e.target.value="";
 });
-
 $("logoInput").addEventListener("change",e=>{
- let f=e.target.files[0];
- if(!f)return;
+ let f=e.target.files[0];if(!f)return;
  if(!f.type.startsWith("image/"))return alert("Select an image.");
  if(f.size>2*1024*1024)return alert("Logo must be under 2 MB.");
  let r=new FileReader();
