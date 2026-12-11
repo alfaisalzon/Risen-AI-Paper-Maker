@@ -10,13 +10,24 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
-/* JAMEEL NOORI NASTALEEQ FONT */
+/* JAMEEL NOORI NASTALEEQ */
 @font-face{
   font-family:'Jameel';
   src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
-  font-weight:normal;
+  font-weight:400;
   font-style:normal;
   font-display:swap;
+}
+
+/* Urdu Nastaleeq rendering support */
+.urdu-font,
+.urdu-font *{
+  font-family:'Jameel',serif!important;
+  font-weight:normal;
+  font-variant-ligatures:normal!important;
+  font-feature-settings:normal!important;
+  font-kerning:normal!important;
+  text-rendering:optimizeLegibility;
 }
 
 *{box-sizing:border-box}
@@ -135,6 +146,12 @@ button:active{opacity:.8}
 
 .hidden{display:none!important}
 
+#fontStatus{
+ font-size:12px;
+ color:#176b55;
+ margin-top:8px;
+}
+
 /* A4 PAPER */
 #paper{
  width:210mm;
@@ -145,8 +162,8 @@ button:active{opacity:.8}
  position:relative;
  color:#000;
  overflow:hidden;
- box-shadow:0 2px 10px #0002;
  font-family:Arial,sans-serif;
+ box-shadow:0 2px 10px #0002;
 }
 
 .paper-content{position:relative;z-index:1}
@@ -251,18 +268,23 @@ button:active{opacity:.8}
 
 .paper-question{
  font-size:14px;
- line-height:1.5;
+ line-height:1.7;
 }
 
-/* URDU FONT - ONLY QUESTION AREA */
+/* URDU PAPER FONT */
 #paperQuestions.rtl,
 #paperQuestions.rtl *{
  font-family:'Jameel',serif!important;
- direction:rtl;
+ font-weight:normal;
+ font-variant-ligatures:normal!important;
+ font-feature-settings:normal!important;
+ font-kerning:normal!important;
 }
 
 #paperQuestions.rtl{
+ direction:rtl;
  text-align:right;
+ line-height:2;
 }
 
 /* PART AND SECTION HEADINGS */
@@ -295,7 +317,7 @@ button:active{opacity:.8}
  margin:3px 1% 7px 0;
  padding:0;
  font-size:14px;
- line-height:1.5;
+ line-height:1.7;
  break-inside:avoid;
  page-break-inside:avoid;
 }
@@ -304,7 +326,7 @@ button:active{opacity:.8}
  display:block;
  margin:0;
  padding:0;
- line-height:1.5;
+ line-height:1.7;
  overflow-wrap:break-word;
 }
 
@@ -314,7 +336,7 @@ button:active{opacity:.8}
  gap:2px 9px;
  margin:3px 0 0 17px;
  padding:0;
- line-height:1.5;
+ line-height:1.7;
  font-size:12px;
 }
 
@@ -326,7 +348,7 @@ button:active{opacity:.8}
 /* SHORT, LONG AND GRAMMAR */
 .inline-section{
  display:block;
- line-height:1.8;
+ line-height:2;
  margin:2px 0 5px;
 }
 
@@ -342,7 +364,7 @@ button:active{opacity:.8}
  align-items:baseline;
  gap:7px;
  margin:4px 0;
- line-height:1.5;
+ line-height:1.7;
  break-inside:avoid;
 }
 
@@ -377,13 +399,13 @@ button:active{opacity:.8}
 }
 
 /* FILL IN THE BLANKS */
-.fill-section{line-height:1.8}
+.fill-section{line-height:2}
 .fill-item{display:inline;margin:0 12px 0 0}
 
 /* MATCHING */
 .match-item{
  margin:4px 0;
- line-height:1.5;
+ line-height:1.7;
 }
 
 .match-box{
@@ -398,7 +420,7 @@ button:active{opacity:.8}
 /* TRANSLATION */
 .translation-item{
  margin:4px 0;
- line-height:1.6;
+ line-height:1.8;
 }
 
 /* FOOTER - ALWAYS ENGLISH */
@@ -557,6 +579,8 @@ button:active{opacity:.8}
   </select>
  </div>
 </div>
+
+<div id="fontStatus">Urdu font loading...</div>
 </div>
 
 <div class="panel">
@@ -633,22 +657,14 @@ button:active{opacity:.8}
 
 <div class="paper-content" id="paperContent">
 
-<!-- HEADER: ALWAYS ENGLISH -->
 <div class="paper-header">
-
  <img id="paperLogo" class="paper-logo hidden">
-
  <div class="paper-school" id="pSchool">The Risen High School</div>
-
  <div class="paper-exam" id="pExam">Annual Exams 2026-27</div>
-
  <div class="paper-subject" id="pSubject">Subject</div>
-
  <div class="paper-meta" id="pMeta"></div>
-
 </div>
 
-<!-- STUDENT INFORMATION: ALWAYS ENGLISH -->
 <div class="student-details">
  <div>Name: __________________</div>
  <div>Roll No: __________</div>
@@ -656,30 +672,23 @@ button:active{opacity:.8}
  <div>Date: __________</div>
 </div>
 
-<!-- QUESTIONS -->
 <div id="paperQuestions"></div>
 
-<!-- FOOTER: ALWAYS ENGLISH -->
 <div class="paper-footer">
-
  <div class="footer-cell">
   <div class="footer-line">The Risen High School</div>
  </div>
-
  <div class="footer-cell">
   <div class="footer-line">Teacher</div>
  </div>
-
  <div class="footer-cell">
   <div class="footer-line">Signature</div>
  </div>
-
 </div>
 
 </div>
 
 <img id="watermark" class="watermark hidden">
-
 </div>
 
 <script>
@@ -720,6 +729,50 @@ const fieldIds=[
  "waterOpacity","waterSize","partMarks","questionMarks"
 ];
 
+/* LOAD AND CHECK JAMEEL FONT */
+async function loadJameelFont(){
+ const status=document.getElementById("fontStatus");
+
+ try{
+  if(!document.fonts){
+   status.textContent="یہ براؤزر ویب فونٹ لوڈنگ کی تصدیق نہیں کر سکا۔";
+   return false;
+  }
+
+  const loaded=await document.fonts.load('20px "Jameel"');
+
+  if(loaded.length>0){
+   status.textContent="Jameel Noori Nastaleeq font loaded.";
+   return true;
+  }
+
+  status.textContent="فونٹ لوڈ نہیں ہوا۔ انٹرنیٹ کنکشن چیک کریں۔";
+  return false;
+
+ }catch(error){
+  status.textContent="فونٹ لوڈ نہیں ہوا۔ انٹرنیٹ کنکشن چیک کریں۔";
+  return false;
+ }
+}
+
+/* APPLY FONT TO EDITOR */
+function applyEditorFont(){
+ const isUrdu=getValue("language")==="rtl";
+ const editor=document.getElementById("editor");
+
+ editor.querySelectorAll("textarea,input").forEach(el=>{
+  if(isUrdu){
+   el.classList.add("urdu-font");
+   el.style.direction="rtl";
+   el.style.textAlign="right";
+  }else{
+   el.classList.remove("urdu-font");
+   el.style.direction="ltr";
+   el.style.textAlign="left";
+  }
+ });
+}
+
 function addQuestion(type){
  const q={
   id:nextId++,
@@ -748,6 +801,8 @@ function renderEditor(){
  const editor=document.getElementById("editor");
  editor.innerHTML="";
 
+ const isUrdu=getValue("language")==="rtl";
+
  questions.forEach((q,index)=>{
   const card=document.createElement("div");
   card.className="question-card";
@@ -766,6 +821,9 @@ function renderEditor(){
    <label>Question</label>
 
    <textarea
+    class="${isUrdu?"urdu-font":""}"
+    dir="${isUrdu?"rtl":"ltr"}"
+    style="text-align:${isUrdu?"right":"left"}"
     oninput="changeText(${q.id},this.value)"
     placeholder="یہاں سوال لکھیں...">${escapeHTML(q.text)}</textarea>
 
@@ -775,6 +833,9 @@ function renderEditor(){
       <div>
        <label>Option ${letter}</label>
        <input
+        class="${isUrdu?"urdu-font":""}"
+        dir="${isUrdu?"rtl":"ltr"}"
+        style="text-align:${isUrdu?"right":"left"}"
         value="${escapeHTML(q.options[i])}"
         oninput="changeOption(${q.id},${i},this.value)"
         placeholder="Option ${letter}">
@@ -852,13 +913,11 @@ function updatePaper(){
  const isUrdu=language==="rtl";
  const lang=getQuestionClass();
 
- /* HEADER ALWAYS ENGLISH */
  document.getElementById("pSchool").textContent=school;
  document.getElementById("pExam").textContent=exam;
  document.getElementById("pSubject").textContent=subject;
 
  const englishFont=getValue("englishFont");
-
  document.getElementById("paper").style.fontFamily=englishFont;
 
  document.querySelector(".paper-header").style.fontFamily="Arial,sans-serif";
@@ -868,7 +927,6 @@ function updatePaper(){
  document.getElementById("pExam").style.fontFamily="Arial,sans-serif";
  document.getElementById("pSubject").style.fontFamily="Arial,sans-serif";
 
- /* PAPER INFORMATION: ALWAYS ENGLISH */
  const meta=[
   ["Class",getValue("className")],
   ["Time",getValue("time")],
@@ -886,7 +944,6 @@ function updatePaper(){
    </div>
   `).join("");
 
- /* LOGO */
  const paperLogo=document.getElementById("paperLogo");
 
  if(logoData){
@@ -896,12 +953,17 @@ function updatePaper(){
   paperLogo.classList.add("hidden");
  }
 
- /* QUESTIONS */
  const output=document.getElementById("paperQuestions");
 
  output.innerHTML="";
  output.className=lang;
  output.setAttribute("dir",isUrdu?"rtl":"ltr");
+
+ if(isUrdu){
+  output.classList.add("urdu-font");
+ }else{
+  output.classList.remove("urdu-font");
+ }
 
  let partNumber=0;
 
@@ -928,7 +990,6 @@ function updatePaper(){
    <div class="section-title">${sectionHeading}</div>
   `;
 
-  /* MCQ */
   if(type==="mcq"){
 
    let mcqHTML=`<div class="mcq-section ${lang}">`;
@@ -948,7 +1009,6 @@ function updatePaper(){
       <div class="mcq-text">
        <b>${i+1}.</b> ${escapeHTML(q.text)}
       </div>
-
       <div class="mcq-options">${options}</div>
      </div>
     `;
@@ -958,36 +1018,29 @@ function updatePaper(){
    output.innerHTML+=mcqHTML;
   }
 
-  /* TRUE / FALSE */
   else if(type==="tf"){
 
    group.forEach((q,i)=>{
     output.innerHTML+=`
      <div class="tf-item paper-question ${lang}">
-
       <span class="tf-statement">
        <b>${i+1}.</b> ${escapeHTML(q.text)}
       </span>
-
       <span class="tf-options">
-
        <span class="tf-choice">
         <span class="tf-box"></span>
         ${isUrdu?"درست":"True"}
        </span>
-
        <span class="tf-choice">
         <span class="tf-box"></span>
         ${isUrdu?"غلط":"False"}
        </span>
-
       </span>
      </div>
     `;
    });
   }
 
-  /* FILL IN THE BLANKS */
   else if(type==="fill"){
 
    let fillHTML=`<div class="fill-section paper-question ${lang}">`;
@@ -1004,7 +1057,6 @@ function updatePaper(){
    output.innerHTML+=fillHTML;
   }
 
-  /* MATCHING */
   else if(type==="matching"){
 
    group.forEach((q,i)=>{
@@ -1017,7 +1069,6 @@ function updatePaper(){
    });
   }
 
-  /* TRANSLATION */
   else if(type==="translation"){
 
    group.forEach((q,i)=>{
@@ -1030,7 +1081,6 @@ function updatePaper(){
    });
   }
 
-  /* SHORT, LONG AND GRAMMAR */
   else{
 
    let inlineHTML=`<div class="inline-section paper-question ${lang}">`;
@@ -1054,7 +1104,6 @@ function updatePaper(){
    "<p style='text-align:center;color:#888'>Questions will appear here.</p>";
  }
 
- /* WATERMARK */
  const watermark=document.getElementById("watermark");
 
  if(logoData){
@@ -1070,6 +1119,8 @@ function updatePaper(){
  }else{
   watermark.classList.add("hidden");
  }
+
+ applyEditorFont();
 }
 
 /* LOGO UPLOAD */
@@ -1088,11 +1139,23 @@ document.getElementById("logoUpload").addEventListener("change",function(e){
  reader.readAsDataURL(file);
 });
 
-/* UPDATE WHEN SETTINGS CHANGE */
+/* UPDATE SETTINGS */
 fieldIds.forEach(id=>{
  const el=document.getElementById(id);
- el.addEventListener("input",updatePaper);
- el.addEventListener("change",updatePaper);
+
+ el.addEventListener("input",()=>{
+  if(id==="language"){
+   renderEditor();
+  }
+  updatePaper();
+ });
+
+ el.addEventListener("change",()=>{
+  if(id==="language"){
+   renderEditor();
+  }
+  updatePaper();
+ });
 });
 
 /* SAVE PAPER */
@@ -1164,10 +1227,8 @@ function clearAll(){
 async function printPaper(){
 
  try{
-  if(document.fonts){
-   await document.fonts.load('16px "Jameel"');
-   await document.fonts.ready;
-  }
+  await document.fonts.load('20px "Jameel"');
+  await document.fonts.ready;
  }catch(e){}
 
  window.print();
@@ -1180,10 +1241,8 @@ async function downloadPNG(){
 
  try{
 
-  if(document.fonts){
-   await document.fonts.load('16px "Jameel"');
-   await document.fonts.ready;
-  }
+  await document.fonts.load('20px "Jameel"');
+  await document.fonts.ready;
 
   const canvas=await html2canvas(paper,{
    scale:2,
@@ -1207,6 +1266,7 @@ async function downloadPNG(){
 /* START */
 renderEditor();
 updatePaper();
+loadJameelFont();
 </script>
 
 </body>
