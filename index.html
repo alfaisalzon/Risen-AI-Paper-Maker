@@ -10,13 +10,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
-/* JAMEEL NOORI NASTALEEQ */
+/* JAMEEL NOORI NASTALEEQ - LOCAL FONT FILE */
 @font-face{
   font-family:'Jameel';
-  src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff');
+  src:url('./Jameel.ttf') format('truetype');
   font-weight:400;
   font-style:normal;
-  font-display:swap;
+  font-display:block;
 }
 
 /* Urdu Nastaleeq rendering support */
@@ -580,7 +580,7 @@ button:active{opacity:.8}
  </div>
 </div>
 
-<div id="fontStatus">Urdu font loading...</div>
+<div id="fontStatus">Jameel Noori Nastaleeq font loading...</div>
 </div>
 
 <div class="panel">
@@ -729,28 +729,28 @@ const fieldIds=[
  "waterOpacity","waterSize","partMarks","questionMarks"
 ];
 
-/* LOAD AND CHECK JAMEEL FONT */
+/* LOAD AND CHECK LOCAL JAMEEL FONT */
 async function loadJameelFont(){
  const status=document.getElementById("fontStatus");
 
  try{
   if(!document.fonts){
-   status.textContent="یہ براؤزر ویب فونٹ لوڈنگ کی تصدیق نہیں کر سکا۔";
+   status.textContent="Your browser does not support font loading.";
    return false;
   }
 
   const loaded=await document.fonts.load('20px "Jameel"');
 
-  if(loaded.length>0){
-   status.textContent="Jameel Noori Nastaleeq font loaded.";
+  if(loaded.length>0 && document.fonts.check('20px "Jameel"')){
+   status.textContent="Jameel Noori Nastaleeq Successfully Loaded.";
    return true;
   }
 
-  status.textContent="فونٹ لوڈ نہیں ہوا۔ انٹرنیٹ کنکشن چیک کریں۔";
-  return false;
+  throw new Error("Jameel.ttf could not be loaded.");
 
  }catch(error){
-  status.textContent="فونٹ لوڈ نہیں ہوا۔ انٹرنیٹ کنکشن چیک کریں۔";
+  status.textContent="Font Load Error: Check that Jameel.ttf is in the same folder as this HTML file.";
+  console.error(error);
   return false;
  }
 }
@@ -1223,11 +1223,11 @@ function clearAll(){
  updatePaper();
 }
 
-/* WAIT FOR FONT BEFORE PRINT */
+/* WAIT FOR JAMEEL FONT BEFORE PRINT */
 async function printPaper(){
 
  try{
-  await document.fonts.load('20px "Jameel"');
+  await loadJameelFont();
   await document.fonts.ready;
  }catch(e){}
 
@@ -1241,7 +1241,7 @@ async function downloadPNG(){
 
  try{
 
-  await document.fonts.load('20px "Jameel"');
+  await loadJameelFont();
   await document.fonts.ready;
 
   const canvas=await html2canvas(paper,{
