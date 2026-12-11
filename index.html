@@ -59,16 +59,59 @@ textarea{min-height:65px;resize:vertical}
 .student-box span{font-weight:normal}
 .paper-meta{display:flex;justify-content:space-between;border:1px solid #333;padding:9px;margin:12px 0;font-size:13px;font-weight:bold}
 .paper-section{margin:18px 0}
-.section-heading{text-align:center;font-weight:bold;font-size:16px;border-bottom:1px solid #555;padding:6px;margin-bottom:10px}
+.section-heading{
+ text-align:center;
+ font-weight:bold;
+ font-size:16px;
+ padding:6px;
+ margin-bottom:10px;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
 .question{margin:10px 0;line-height:1.9;font-size:14px;break-inside:avoid}
 .question-text{white-space:pre-wrap}
 .question-marks{font-weight:bold;white-space:nowrap}
 .options{display:grid;grid-template-columns:1fr 1fr;gap:4px 15px;margin:5px 0 5px 22px}
 .option-line{padding:2px}
 .answer-space{border-bottom:1px dotted #888;height:24px;margin:4px 0}
-.paper-footer{position:absolute;bottom:14px;left:25px;right:25px;border-top:1px solid #333;padding-top:8px;text-align:center;z-index:2;background:white}
-.footer-school{font-size:16px;font-weight:bold;margin:3px}
-.footer-principal{font-size:13px;margin:4px}
+
+/* True / False choices appear beside the question */
+.tf-options{
+ display:inline-flex;
+ align-items:center;
+ gap:12px;
+ margin-inline-start:12px;
+ white-space:nowrap;
+ direction:ltr;
+ vertical-align:middle;
+}
+.tf-option{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ white-space:nowrap;
+ font-size:13px;
+}
+.tf-box{
+ display:inline-block;
+ width:14px;
+ height:14px;
+ border:1.5px solid #111;
+ vertical-align:middle;
+ flex-shrink:0;
+}
+
+.paper-footer{
+ position:absolute;
+ bottom:14px;
+ left:25px;
+ right:25px;
+ padding-top:8px;
+ text-align:center;
+ z-index:2;
+ background:white;
+}
 .signatures{display:flex;justify-content:space-between;gap:20px;margin:25px 8px 5px}
 .signature{width:45%;border-top:1px solid #222;padding-top:7px;font-size:12px}
 .urdu-text{font-family:Jameel,serif!important;direction:rtl!important;text-align:right!important;font-size:19px!important;line-height:2!important}
@@ -76,6 +119,7 @@ textarea{min-height:65px;resize:vertical}
 .mixed-text{direction:auto;text-align:start}
 .urdu-editor{font-family:Jameel,serif!important;direction:rtl!important;text-align:right!important;font-size:19px!important;line-height:2!important}
 [hidden]{display:none!important}
+
 @media(max-width:850px){
  .layout{grid-template-columns:1fr}
  .preview-panel{position:static}
@@ -233,6 +277,7 @@ textarea{min-height:65px;resize:vertical}
 <button onclick="window.print()">Print / PDF</button>
 <button class="red" onclick="clearPaper()">Clear All</button>
 </div>
+<div id="status" aria-live="polite"></div>
 
 <h3>Saved Papers</h3>
 <div id="savedList"></div>
@@ -250,8 +295,6 @@ textarea{min-height:65px;resize:vertical}
 <img id="watermark" class="watermark" hidden>
 <div id="paperContent" class="paper-content"></div>
 <footer class="paper-footer">
-<div class="footer-school" id="footerSchool">The Risen High School</div>
-<div class="footer-principal" id="footerPrincipal">Principal: Sir Rana Faisal</div>
 <div class="signatures">
 <div class="signature">Principal's Signature</div>
 <div class="signature">Examiner's Signature</div>
@@ -377,8 +420,7 @@ function renderEditors(){
  </div>`).join("")}
  </div>`:""}
  ${q.type==="True / False"?`
- <label>Answer choices</label>
- <p class="small">True / False will appear automatically in the paper.</p>`:""}
+ <p class="small">True / False کے خانے سوال کے سامنے خود ظاہر ہوں گے۔</p>`:""}
  ${q.type==="Fill in the Blanks"?`
  <p class="small">Use ______ inside the question to indicate the blank.</p>`:""}
  <label>Correct Answer (Optional)</label>
@@ -399,9 +441,6 @@ function renderPaper(){
  $("watermark").style.width=$("wmSize").value+"%";
  $("watermark").hidden=!logoData;
  if(logoData)$("watermark").src=logoData;
-
- $("footerSchool").textContent=$("school").value;
- $("footerPrincipal").textContent="Principal: "+$("principal").value;
 
  let header=`
  <div class="paper-header">
@@ -433,6 +472,11 @@ function renderPaper(){
   <div class="question">
    <div class="${qClass} question-text">
     <b>${qi+1}.</b> ${esc(q.text).replace(/\n/g,"<br>")}
+    ${q.type==="True / False"?`
+     <span class="tf-options">
+      <span class="tf-option"><span class="tf-box"></span> True</span>
+      <span class="tf-option"><span class="tf-box"></span> False</span>
+     </span>`:""}
     ${$("showQuestionMarks").checked&&q.marks!==""?
      `<span class="question-marks"> (${esc(q.marks)} Marks)</span>`:""}
    </div>
@@ -440,7 +484,6 @@ function renderPaper(){
    <div class="options ${qClass}">
     ${q.options.map((o,i)=>`<div class="option-line">${"ABCD"[i]}) ${esc(o)}</div>`).join("")}
    </div>`:""}
-   ${q.type==="True / False"?`<div class="${qClass}">True / False: __________</div>`:""}
    ${q.type==="Fill in the Blanks"?`<div class="${qClass}">____________________________</div>`:""}
    ${q.type==="Short Question"?'<div class="answer-space"></div><div class="answer-space"></div>':""}
    ${q.type==="Long Question"?'<div class="answer-space"></div><div class="answer-space"></div><div class="answer-space"></div><div class="answer-space"></div>':""}
