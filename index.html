@@ -13,7 +13,7 @@
 /* JAMEEL NOORI NASTALEEQ - LOCAL FONT FILE */
 @font-face{
   font-family:'Jameel';
-  src:url('./Jameel.ttf') format('truetype');
+  src:url('./jameel.ttf') format('truetype');
   font-weight:400;
   font-style:normal;
   font-display:block;
@@ -739,17 +739,20 @@ async function loadJameelFont(){
    return false;
   }
 
-  const loaded=await document.fonts.load('20px "Jameel"');
+  const loaded=await document.fonts.load(
+   '20px "Jameel"',
+   'اردو پاکستان تعلیم سوال'
+  );
 
   if(loaded.length>0 && document.fonts.check('20px "Jameel"')){
    status.textContent="Jameel Noori Nastaleeq Successfully Loaded.";
    return true;
   }
 
-  throw new Error("Jameel.ttf could not be loaded.");
+  throw new Error("jameel.ttf could not be loaded.");
 
  }catch(error){
-  status.textContent="Font Load Error: Check that Jameel.ttf is in the same folder as this HTML file.";
+  status.textContent="Font Load Error: Check that jameel.ttf is in the same folder as this HTML file.";
   console.error(error);
   return false;
  }
