@@ -7,17 +7,17 @@
 <meta name="theme-color" content="#176b55">
 <title>Risen Paper Maker | The Risen High School</title>
 
-<!-- PRELOAD JAMEEL FONT FROM CLOUDFLARE -->
+<!-- CLOUDFLARE JAMEEL FONT -->
 <link rel="preload"
 href="https://wispy-grass-32ee.alfaisalzon.workers.dev/font.woff2"
 as="font"
 type="font/woff2"
-crossorigin>
+crossorigin="anonymous">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
-/* JAMEEL NOORI NASTALEEQ - CLOUDFLARE FONT */
+/* JAMEEL NOORI NASTALEEQ - CLOUDFLARE */
 @font-face{
   font-family:'Jameel';
   src:url('https://wispy-grass-32ee.alfaisalzon.workers.dev/font.woff2') format('woff2');
@@ -26,7 +26,6 @@ crossorigin>
   font-display:swap;
 }
 
-/* Urdu Nastaleeq rendering support */
 .urdu-font,
 .urdu-font *{
   font-family:'Jameel',serif!important;
@@ -736,7 +735,7 @@ const fieldIds=[
  "waterOpacity","waterSize","partMarks","questionMarks"
 ];
 
-/* LOAD AND CHECK CLOUDFLARE JAMEEL FONT */
+/* LOAD CLOUDFLARE JAMEEL FONT */
 async function loadJameelFont(){
  const status=document.getElementById("fontStatus");
 
@@ -759,7 +758,7 @@ async function loadJameelFont(){
   throw new Error("Cloudflare font could not be loaded.");
 
  }catch(error){
-  status.textContent="Font could not be loaded. Check your internet connection.";
+  status.textContent="Font could not be loaded. Check font URL or CORS settings.";
   console.error(error);
   return false;
  }
